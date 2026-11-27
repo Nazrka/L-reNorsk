@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Norsk – учим норвежский</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-v2.css">
 </head>
 <body>
 <main id="app"></main>
@@ -23,6 +24,8 @@
   <button data-tab="settings" class="desk"><span>⚙️</span>Настройки</button>
 </nav>
 <noscript>Для работы приложения нужен JavaScript.</noscript>
+<!-- страховка прогресса: всегда первым -->
+<script src="safety.js"></script>
 <!-- данные -->
 <script src="data.js"></script>
 <script src="data-nazarka.js"></script>
@@ -51,8 +54,13 @@
 <script src="grammar-verb.js"></script>
 <script src="grammar-glue.js"></script>
 <script src="grammar-parts.js"></script>
+<script src="rules-where.js"></script>
+<script src="phonetics.js"></script>
+<script src="phonetics-data.js"></script>
+<script src="basics-data.js"></script>
 <!-- логика и экраны -->
 <script src="app.js"></script>
+<script src="migrate.js"></script>
 <script src="extras.js"></script>
 <script src="verbs-more.js"></script>
 <script src="dialogs-more.js"></script>
@@ -62,6 +70,8 @@
 <script src="view-grammar.js"></script>
 <script src="view-path.js"></script>
 <script src="view-notebook.js"></script>
+<script src="view-basics.js"></script>
+<script src="view-phon.js"></script>
 <script src="main.js"></script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>

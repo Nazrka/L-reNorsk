@@ -123,9 +123,9 @@ function gameGender() {
 }
 function viewGames() {
   app.innerHTML = `<h1>Игры</h1><p class="sub">Тренируйся играя. Ошибки попадают в блокнот.</p>` +
-    [["dlg", "💬", "Диалоги", "Кафе, магазин, улица, друзья"], ["mt", "🧩", "Найди пару", "Слово и перевод на время"], ["gd", "🎨", "Угадай род", "en, ei или et?"], ["sp", "⚡", "Скоростной раунд", "60 секунд, комбо даёт время"], ["or", "🟩", "Ordle", "Угадай слово за 6 попыток"], ["ac", "🏆", "Достижения", `Уровень ${userLevel()} · ${Object.keys(S.ach).length}/${ACH.length}`]]
+    [["dlg", "💬", "Диалоги", "Кафе, магазин, улица, друзья"], ["ph", "🔊", "Произношение", "Ударение, звуки, тренажёр"], ["mt", "🧩", "Найди пару", "Слово и перевод на время"], ["gd", "🎨", "Угадай род", "en, ei или et?"], ["sp", "⚡", "Скоростной раунд", "60 секунд, комбо даёт время"], ["or", "🟩", "Ordle", "Угадай слово за 6 попыток"], ["ac", "🏆", "Достижения", `Уровень ${userLevel()} · ${Object.keys(S.ach).length}/${ACH.length}`]]
       .map(g => `<button class="node" data-gm="${g[0]}" style="margin-bottom:10px"><i>${g[1]}</i><span>${g[2]}<br><small style="color:var(--dim)">${g[3]}</small></span></button>`).join("");
-  const m = { dlg: viewDialogs, mt: gameMatch, gd: gameGender, sp: gameSpeed, or: gameOrdle, ac: viewAch };
+  const m = { dlg: viewDialogs, mt: gameMatch, gd: gameGender, sp: gameSpeed, or: gameOrdle, ac: viewAch, ph: () => openPhon("games") };
   app.querySelectorAll("[data-gm]").forEach(b => b.onclick = m[b.dataset.gm]);
 }
 function gameSpeed() {

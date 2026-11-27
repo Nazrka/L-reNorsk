@@ -57,11 +57,14 @@ function toast(m) { document.querySelectorAll(".toast").forEach(t => t.remove())
 // ---------- Навигация ----------
 let tab = "path";
 const RESET = { words: () => { W.lv = null; W.q = ""; W.cards = false; }, grammar: () => { gOpen = ""; gTab = "rules"; }, stories: () => { stCur = ""; } };
+// какую вкладку подсвечивать для экранов «Азы» и «Произношение»
+const tabOf = t => t === "basics" ? "path" : t === "phon" ? (phFrom === "games" ? "games" : "path") : t;
 function go(t) {
   closePop();
   tab = t;
-  document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
-  ({ path: viewPath, words: viewWords, stories: viewStories, grammar: viewGrammar, notebook: viewNotebook, games: viewGames, settings: viewSettings })[t]();
+  const hl = tabOf(t);
+  document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === hl));
+  ({ path: viewPath, words: viewWords, stories: viewStories, grammar: viewGrammar, notebook: viewNotebook, games: viewGames, settings: viewSettings, basics: viewBasics, phon: viewPhon })[t]();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.onclick = () => { const t = b.dataset.tab; if (t === tab && RESET[t]) RESET[t](); go(t); });
@@ -83,6 +86,7 @@ function runQuiz(items, onEnd, onExit) {
       body.querySelectorAll("button,input").forEach(b => b.disabled = true);
       if (good) ok++;
       if (e.rev) { good ? srsUp(e.no) : srsDown(e.no); } else if (!good && e.no) addMistake(e.no, e.ru);
+      if (e.track) { try { e.track(good); } catch (x) {} } // необязательный учёт результата по заданию (произношение, проверки)
       activity(good);
       $("#fb").innerHTML = `<div class="fb ${good ? "ok" : "no"}">${good ? "Верно!" : "Правильно: " + ans}</div>${e.exp ? `<div class="expl">${e.exp}</div>` : ""}`;
       $("#nx").innerHTML = `<button class="btn big" id="go">${i + 1 >= items.length ? "Завершить" : "Дальше"}</button>`;
@@ -123,10 +127,10 @@ function confetti() {
   const col = ["#4fe3b0", "#9a8cff", "#7cc4ff", "#ff9fd6", "#ffd166"];
   for (let i = 0; i < 36; i++) { const s = document.createElement("span"); s.className = "cf"; s.style.cssText = `left:${Math.random() * 100}vw;background:${col[i % 5]};animation-delay:${Math.random() * .6}s;animation-duration:${1.8 + Math.random()}s`; document.body.appendChild(s); setTimeout(() => s.remove(), 3200); }
 }
-function endScreen(ok, n, back, label) {
+function endScreen(ok, n, back, label, quiet) {
   if (ok === n) { confetti(); S.stats.perfect++; addXp(20); } achCheck();
   app.innerHTML = `<div class="endwrap"><div class="big">${ok === n ? "🎉" : ok / n >= .7 ? "👍" : "💪"}</div><h1>${ok === n ? "Отлично!" : ok / n >= .7 ? "Хорошо!" : "Ещё немного!"}</h1><p class="sub">Правильных ответов: ${ok} из ${n}</p>
-    ${ok < n ? '<p class="sub">Слова с ошибками сохранены в 📝 Блокноте.</p>' : ""}<button class="btn big" id="b">${label || "Продолжить"}</button></div>`;
+    ${ok < n && !quiet ? '<p class="sub">Слова с ошибками сохранены в 📝 Блокноте.</p>' : ""}<button class="btn big" id="b">${label || "Продолжить"}</button></div>`;
   $("#b").onclick = back;
 }
 

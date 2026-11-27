@@ -1,0 +1,42 @@
+/* ===== Norsk: стили новых функций (этап 1). Подключается после styles.css, использует те же цвета ===== */
+
+/* транскрипция: ударный слог подсвечен, остальное приглушено */
+.phon{font-size:.88rem;color:var(--dim);margin-top:2px;letter-spacing:.01em;overflow-wrap:anywhere}
+.phon b.st{color:var(--aurora);font-weight:700}
+.phon i.dot{font-style:normal;opacity:.45;padding:0 1px}
+.phbox{margin-top:4px}
+.ib.phb{font-size:.78rem;letter-spacing:-.02em}
+.nw{font-weight:650}
+
+/* «Где применяется» / «Где НЕ применяется» */
+.wh{display:grid;gap:10px;margin:14px 0 6px}
+@media (min-width:640px){.wh{grid-template-columns:1fr 1fr}}
+.wh-col{border:1px solid var(--line);border-radius:14px;padding:10px 12px 8px;background:var(--panel2)}
+.wh-col.yes{border-color:color-mix(in srgb,var(--good) 50%,var(--line))}
+.wh-col.no{border-color:color-mix(in srgb,var(--bad) 50%,var(--line))}
+.wh-col h4{font-size:.95rem;margin:0 0 4px}
+.wh-col ul{margin:0;padding-left:18px;font-size:.93rem}
+.wh-col li{margin:6px 0}
+
+/* «Так работает / так не работает» */
+.cmp{margin:12px 0 4px}
+.cmp h4{font-size:.95rem;margin:0 0 8px}
+.cmp-row{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:8px}
+.cmp-row>div{display:flex;gap:10px;align-items:baseline;padding:8px 12px}
+.cmp-row .mk{flex:none;font-weight:800;width:1.1em;text-align:center}
+.cmp-row .good{background:color-mix(in srgb,var(--good) 11%,transparent)}
+.cmp-row .good .mk{color:var(--good)}
+.cmp-row .bad{background:color-mix(in srgb,var(--bad) 9%,transparent)}
+.cmp-row .bad .mk{color:var(--bad)}
+.cmp-row .bad .nw{text-decoration:line-through;text-decoration-color:var(--bad);font-weight:550}
+.cmp-row small{display:block;padding:7px 12px;color:var(--dim);background:var(--panel2);border-top:1px solid var(--line)}
+
+/* «Азы» и «Произношение» */
+.bcard p{margin:4px 0 0}
+.bcard .exl{margin-top:8px}
+.bcard .chip small{margin-left:4px}
+.basics-hero b{margin-bottom:4px}
+.basics-hero .sub{margin-bottom:12px}
+.bstep.bs-next{border-color:var(--aurora)}
+.bstep.bs-done i{color:var(--good);font-weight:800}
+.bstep i{font-style:normal;font-size:1.4rem;width:34px;text-align:center;flex:none}

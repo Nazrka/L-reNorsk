@@ -42,7 +42,7 @@ function viewPath() {
   migrateProgress();
   const L = lessons(), ci = curIndex(), finished = ci >= L.length, cl = L[Math.min(ci, L.length - 1)];
   if (!pathLv) pathLv = cl.lv;
-  let h = `<div class="top"><div><h1>Путь</h1><p class="sub">В каждом уроке сначала объяснение, потом упражнения. Уроки открываются по порядку.</p></div><button class="ib" id="st" aria-label="Настройки">⚙️</button></div>${statsCard()}`;
+  let h = `<div class="top"><div><h1>Путь</h1><p class="sub">В каждом уроке сначала объяснение, потом упражнения. Уроки открываются по порядку.</p></div><button class="ib" id="st" aria-label="Настройки">⚙️</button></div>${statsCard()}${basicsCard()}`;
   h += `<div class="hero"><small>${finished ? "Все уроки пройдены" : "Следующий урок"}</small><b>${finished ? "Ты прошёл весь путь! 🎉" : `${cl.lv} · ${cl.title}`}</b>${finished ? "" : '<button class="btn" id="cont">Продолжить →</button>'}</div>`;
   LEVELS.forEach(lv => {
     const idx = L.map((l, i) => l.lv === lv ? i : -1).filter(i => i >= 0);
@@ -57,6 +57,7 @@ function viewPath() {
   h += `<div class="chips"><button class="chip ${S.openAll ? "on" : ""}" id="oa">${S.openAll ? "✓ " : ""}Открыть все уроки</button></div>`;
   app.innerHTML = h;
   $("#st").onclick = () => go("settings");
+  bindBasicsCard();
   if ($("#cont")) $("#cont").onclick = () => openLesson(ci);
   $("#oa").onclick = () => { S.openAll = !S.openAll; save(); viewPath(); };
   app.querySelectorAll(".plv").forEach(b => b.onclick = () => { pathLv = pathLv === b.dataset.lv ? "" : b.dataset.lv; viewPath(); });
@@ -88,7 +89,7 @@ function openLesson(i) {
   const wpool = pool.length > 12 ? pool : allWords().map(w => ({ no: w.no, ru: w.ru }));
   let items, intro, speak = [], hearts = [];
   const meta = (txt) => `<div class="lessonmeta"><span class="pill">${l.lv}</span><span class="pill">${txt}</span></div>`;
-  const wcard = (w, k) => `<div class="tcard"><div class="tt"><div><span class="tno">${esc(w.no)}</span>${gBadge(w.no)}</div><span><button class="ib sm" data-s="${k}" aria-label="Озвучить">🔊</button> <button class="ib sm heart ${inNote(w.no) ? "on" : ""}" data-h="${k}" aria-label="В блокнот">${inNote(w.no) ? "♥" : "♡"}</button></span></div><div class="tru">${esc(w.ru)}</div>${w.ex ? `<div class="ex">${esc(w.ex)}<br>${esc(w.exRu)}</div>` : ""}</div>`;
+  const wcard = (w, k) => `<div class="tcard"><div class="tt"><div><span class="tno">${esc(w.no)}</span>${gBadge(w.no)}${phonLine(w.no)}</div><span><button class="ib sm" data-s="${k}" aria-label="Озвучить">🔊</button> <button class="ib sm heart ${inNote(w.no) ? "on" : ""}" data-h="${k}" aria-label="В блокнот">${inNote(w.no) ? "♥" : "♡"}</button></span></div><div class="tru">${esc(w.ru)}</div>${w.ex ? `<div class="ex">${esc(w.ex)}<br>${esc(w.exRu)}</div>` : ""}</div>`;
   if (l.kind === "words") {
     items = lessonWordItems(l.ws, wpool); hearts = l.ws; speak = l.ws.map(w => w.no);
     intro = `<h1>Новые слова</h1>${meta("4 слова · " + items.length + " заданий")}<p class="sub">Сначала познакомься со словами. 🔊 — послушать, ♡ — сохранить в блокнот. Потом мы потренируем их разными способами: выбор перевода, выбор слова, артикль, письмо и пропуск в предложении.</p>` + l.ws.map(wcard).join("");
@@ -105,7 +106,7 @@ function openLesson(i) {
     const pick = shuffle(src).slice(0, 6);
     items = sentenceExercises(pick.map(x => [x.no, x.ru])); speak = pick.map(x => x.no);
     const rules = [...new Set(pick.map(x => x.rule).filter(Boolean))].map(r => topicById(RULE_TOPIC[r])).filter(Boolean);
-    intro = `<h1>Строим предложения</h1>${meta("6 предложений")}<p class="sub">Вот предложения, которые ты сейчас соберёшь из слов. Прочитай и послушай их. Главное правило: глагол стоит на втором месте.</p><div class="card">${pick.map((x, k) => `<div class="sent"><button class="ib sm" data-s="${k}" aria-label="Озвучить">🔊</button><div><b>${esc(x.no)}</b><small>${esc(x.ru)}</small></div></div>`).join("")}</div>` +
+    intro = `<h1>Строим предложения</h1>${meta("6 предложений")}<p class="sub">Вот предложения, которые ты сейчас соберёшь из слов. Прочитай и послушай их. Главное правило: глагол стоит на втором месте.</p><div class="card">${pick.map((x, k) => `<div class="sent"><button class="ib sm" data-s="${k}" aria-label="Озвучить">🔊</button>${phToggle(x.no)}<div><b>${esc(x.no)}</b><small>${esc(x.ru)}</small></div></div>`).join("")}</div>` +
       rules.map(t => `<div class="tipbox"><b>${t.title}</b><br>${t.lead}. <a href="#" data-rule="${t.id}">Читать правило</a></div>`).join("");
   } else {
     const vp = verbsOf(l.lv), pv = shuffle(vp.length >= 3 ? vp : VERBS).slice(0, 3);
@@ -134,8 +135,9 @@ function viewSettings() {
   app.innerHTML = `<button class="btn ghost sm" id="bk">← Назад</button><h1 style="margin-top:14px">Настройки</h1><p class="sub">Оформление и сохранённые данные.</p>
     <h2>Тема оформления</h2><div class="themes">${THEMES.map(t => `<button class="theme th-${t[0]} ${cur === t[0] ? "on" : ""}" data-th="${t[0]}"><span class="sw"></span><b>${t[2]} ${t[1]}</b></button>`).join("")}</div>
     <h2>Данные</h2><div class="card"><p class="small dim">Прогресс хранится в этом браузере. Чтобы перенести его на другой телефон или компьютер, скопируй данные и вставь там.</p>
-    <div class="chips"><button class="btn sm" id="ex">Скопировать данные</button><button class="btn ghost sm" id="im">Вставить данные</button><button class="btn ghost sm" id="rs">Сбросить всё</button></div></div>`;
+    <div class="chips"><button class="btn sm" id="ex">Скопировать данные</button><button class="btn ghost sm" id="im">Вставить данные</button><button class="btn ghost sm" id="rs">Сбросить всё</button></div></div>${settingsExtra()}`;
   $("#bk").onclick = () => go("path");
+  bindSettingsExtra();
   app.querySelectorAll("[data-th]").forEach(b => b.onclick = () => { setTheme(b.dataset.th); viewSettings(); });
   $("#ex").onclick = () => { const s = JSON.stringify(S); (navigator.clipboard ? navigator.clipboard.writeText(s).then(() => toast("Данные скопированы")) : Promise.reject()).catch(() => prompt("Скопируй это:", s)); };
   $("#im").onclick = () => { const s = prompt("Вставь сохранённые данные:"); if (!s) return; try { const d = JSON.parse(s); if (typeof d !== "object") throw 0; S = Object.assign(S, d); save(); applyTheme(); toast("Данные загружены"); viewSettings(); } catch (e) { toast("Не получилось: неверные данные"); } };
