@@ -27,12 +27,10 @@ const setTheme = t => { S.theme = t; save(); applyTheme(); };
 applyTheme();
 
 // ---------- Озвучка ----------
-let AUDIO = {}, VOICE = null;
-try { fetch("audio/manifest.json").then(r => r.ok ? r.json() : {}).then(j => { AUDIO = j; }).catch(() => {}); } catch (e) {}
+let VOICE = null; // готовые записи и say() теперь в audio-player.js
 const pickVoice = () => { try { const rank = v => (/natural|neural|premium|enhanced|google/i.test(v.name) ? 2 : 0) + (v.localService ? 0 : 1); VOICE = speechSynthesis.getVoices().filter(v => /^(nb|no)/i.test(v.lang)).sort((a, b) => rank(b) - rank(a))[0] || null; } catch (e) {} };
 try { speechSynthesis.onvoiceschanged = pickVoice; pickVoice(); } catch (e) {}
-const tts = t => { try { const u = new SpeechSynthesisUtterance(t); u.lang = "nb-NO"; if (VOICE) u.voice = VOICE; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
-const say = t => { const k = t.replace(/^(en|ei|et|å) /, ""), f = AUDIO[k]; if (f) { try { new Audio("audio/" + f).play().catch(() => tts(k)); return; } catch (e) {} } tts(k); };
+const tts = (t, slow) => { try { const u = new SpeechSynthesisUtterance(t); u.lang = "nb-NO"; if (VOICE) u.voice = VOICE; u.rate = slow ? .6 : .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
 
 // ---------- Слова и блокнот ----------
 let _AW = null;
@@ -58,13 +56,13 @@ function toast(m) { document.querySelectorAll(".toast").forEach(t => t.remove())
 let tab = "path";
 const RESET = { words: () => { W.lv = null; W.q = ""; W.cards = false; }, grammar: () => { gOpen = ""; gTab = "rules"; }, stories: () => { stCur = ""; } };
 // какую вкладку подсвечивать для экранов «Азы» и «Произношение»
-const tabOf = t => t === "basics" ? "path" : t === "phon" ? (phFrom === "games" ? "games" : "path") : t;
+const tabOf = t => t === "check" ? "path" : t === "myday" ? "games" : t === "basics" ? "path" : t === "phon" ? (phFrom === "games" ? "games" : "path") : t;
 function go(t) {
   closePop();
   tab = t;
   const hl = tabOf(t);
   document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === hl));
-  ({ path: viewPath, words: viewWords, stories: viewStories, grammar: viewGrammar, notebook: viewNotebook, games: viewGames, settings: viewSettings, basics: viewBasics, phon: viewPhon })[t]();
+  ({ path: viewPath, words: viewWords, stories: viewStories, grammar: viewGrammar, notebook: viewNotebook, games: viewGames, settings: viewSettings, basics: () => viewBasics(), phon: () => viewPhon(), myday: () => viewMyDay(), check: () => viewCheck() })[t]();   // новые экраны вызываются лениво: если файла нет, остальная навигация работает
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("#tabs button[data-tab]").forEach(b => b.onclick = () => { const t = b.dataset.tab; if (t === tab && RESET[t]) RESET[t](); go(t); });
@@ -76,7 +74,7 @@ function runQuiz(items, onEnd, onExit) {
     if (i >= items.length) return onEnd(ok, items.length);
     const e = items[i];
     app.innerHTML = `<div class="qtop"><button class="ib" id="qx" aria-label="Выйти">✕</button><div class="bar"><div style="width:${i / items.length * 100}%"></div></div><span class="qn">${i + 1}/${items.length}</span></div>
-      <p class="sub">${e.hint || ""}</p><div class="q">${e.q}${e.say ? ' <button class="ib" id="snd">🔊</button>' : ""}</div><div id="body"></div><div id="fb"></div><div id="nx"></div>`;
+      <p class="sub">${e.hint || ""}</p><div class="q">${e.q}${e.say ? ' <button class="ib" id="snd">🔊</button> ' + slowBtn(e.say) : ""}</div><div id="body"></div><div id="fb"></div><div id="nx"></div>`;
     $("#qx").onclick = () => { if (confirm("Выйти из упражнения? Результат не сохранится.")) (onExit || (() => go(tab)))(); };
     if (e.say) { $("#snd").onclick = () => say(e.say); say(e.say); }
     let done = false;

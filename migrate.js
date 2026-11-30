@@ -5,7 +5,8 @@
 //   схема 2 — этап 1: S.set, S.basics, S.phon
 //   схема 3 — этап 5: S.myday («Мой день на норвежском»)
 //   схема 4 — практики в ленте «Пути»: S.pp (отдельно от S.doneIds, поэтому счётчик уроков и их прогресс не затрагиваются)
-const SCHEMA = 4;
+//   схема 5 — проверки пройденного: S.chk (статусы тем и правил, слабые места правил)
+const SCHEMA = 5;
 function migrate() {
   S.schema = S.schema || 1;
   S.set = Object.assign({ phon: true, slow: false }, S.set || {});
@@ -15,6 +16,8 @@ function migrate() {
   M.days = M.days || []; M.gaps = M.gaps || []; M.weak = M.weak || {}; M.draft = M.draft || {}; M.count = M.count || {}; M.stat = M.stat || {};
   const P = S.pp = S.pp || {};
   P.done = P.done || {}; P.stat = P.stat || {}; P.rf = P.rf || {}; P.dlg = P.dlg || {};
+  const K = S.chk = S.chk || {};
+  K.topics = K.topics || {}; K.rules = K.rules || {}; K.weak = K.weak || {};
   if (S.schema < SCHEMA) S.schema = SCHEMA;
   save();
 }

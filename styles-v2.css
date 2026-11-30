@@ -62,3 +62,15 @@
 .pp-hero div{flex:1;min-width:0}
 .pp-hero small{display:block;color:var(--dim)}
 .opt.pp-sm{font-size:.88rem;line-height:1.3}
+
+/* ===== Проверка знаний ===== */
+.ck-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ck-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ck-main small{font-size:.85rem}
+.ck{display:inline-block;font-size:.82rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);width:fit-content}
+.ck-ok{color:var(--good);border-color:color-mix(in srgb,var(--good) 55%,var(--line))}
+.ck-redo{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+.ck-none{color:var(--dim)}
+.ck-end{margin:14px 0;text-align:left}
+.ck-end.ck-ok{border-color:color-mix(in srgb,var(--good) 55%,var(--line))}
+.ck-end.ck-redo{border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}

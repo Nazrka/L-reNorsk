@@ -46,6 +46,7 @@ function viewPath() {
   let h = `<div class="top"><div><h1>Путь</h1><p class="sub">В каждом уроке сначала объяснение, потом упражнения. Уроки открываются по порядку.</p></div><button class="ib" id="st" aria-label="Настройки">⚙️</button></div>${statsCard()}${basicsCard()}`;
   h += `<div class="hero"><small>${finished ? "Все уроки пройдены" : "Следующий урок"}</small><b>${finished ? "Ты прошёл весь путь! 🎉" : `${cl.lv} · ${cl.title}`}</b>${finished ? "" : '<button class="btn" id="cont">Продолжить →</button>'}</div>`;
   h += typeof ppHero === "function" ? ppHero() : "";   // ближайшая открытая практика
+  h += typeof chkCard === "function" ? chkCard() : "";   // вход в «Проверку знаний»
   LEVELS.forEach(lv => {
     const idx = L.map((l, i) => l.lv === lv ? i : -1).filter(i => i >= 0);
     if (!idx.length) return;
@@ -60,6 +61,7 @@ function viewPath() {
   app.innerHTML = h;
   $("#st").onclick = () => go("settings");
   bindBasicsCard();
+  if (typeof bindCheckCard === "function") bindCheckCard();
   if ($("#cont")) $("#cont").onclick = () => openLesson(ci);
   $("#oa").onclick = () => { S.openAll = !S.openAll; save(); viewPath(); };
   app.querySelectorAll(".plv").forEach(b => b.onclick = () => { pathLv = pathLv === b.dataset.lv ? "" : b.dataset.lv; viewPath(); });
