@@ -40,3 +40,25 @@
 .bstep.bs-next{border-color:var(--aurora)}
 .bstep.bs-done i{color:var(--good);font-weight:800}
 .bstep i{font-style:normal;font-size:1.4rem;width:34px;text-align:center;flex:none}
+
+/* ===== Мой день на норвежском ===== */
+.md-ch{display:inline-flex;flex-direction:column;align-items:flex-start;text-align:left;gap:1px;max-width:100%;white-space:normal}
+.md-ch b{font-weight:650}
+.md-ch small{color:var(--dim);font-size:.8rem}
+.md-bar{margin:14px 0 8px}
+.md-timerow{display:flex;align-items:center;gap:12px;margin-top:6px}
+.md-time{font-size:1.4rem;font-variant-numeric:tabular-nums;font-weight:700}
+.md-time.over{color:var(--warn)}
+.md-text{width:100%;min-height:170px;margin:8px 0 10px;font-size:1.02rem;line-height:1.5}
+.md-fix .md-was{color:var(--dim);text-decoration:line-through;text-decoration-color:var(--bad)}
+.md-fix .md-better{color:var(--good);font-size:1.05rem}
+
+/* ===== Практики в ленте «Пути» ===== */
+.stone.k-pp{border-radius:16px;border-style:dotted}
+.stone.k-pp.open{border-color:var(--aurora);color:var(--aurora)}
+.stone.k-pp.done{border-style:solid}
+.pp-hero{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px dashed var(--aurora);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.pp-hero i{font-style:normal;font-size:1.6rem}
+.pp-hero div{flex:1;min-width:0}
+.pp-hero small{display:block;color:var(--dim)}
+.opt.pp-sm{font-size:.88rem;line-height:1.3}
