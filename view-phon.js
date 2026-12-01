@@ -16,7 +16,7 @@ document.addEventListener("click", ev => {
   const box = document.createElement("div"); box.className = "phbox phon"; box.innerHTML = PH.html(b.dataset.ph); txt.appendChild(box);
 });
 
-const exRows = list => `<div class="exl">${list.map(e => `<div class="exr"><button class="ib sm" data-say="${esc(e[0])}" aria-label="Озвучить">🔊</button><div><b class="no">${esc(e[0])}</b>${phonLine(e[0], true)}<small>${esc(e[1])}</small></div></div>`).join("")}</div>`;
+const exRows = list => `<div class="exl">${list.map(e => `<div class="exr"><button class="ib sm" data-say="${esc(e[0])}" aria-label="Озвучить">🔊</button>${slowBtn(e[0])}<div><b class="no">${esc(e[0])}</b>${phonLine(e[0], true)}<small>${esc(e[1])}</small></div></div>`).join("")}</div>`;
 
 function viewPhon() {
   app.innerHTML = `<button class="btn ghost sm" id="bk">← ${phFrom === "games" ? "К играм" : "К азам"}</button><h1 style="margin-top:14px">Произношение</h1>

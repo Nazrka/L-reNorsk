@@ -7,7 +7,7 @@ const lvTitle = lv => lv === "talk" ? "Разговорник" : "Уровень
 function wordRow(w, i, showLv) {
   const h = inNote(w.no), k = isKnown(w.no);
   return `<div class="wrow" data-i="${i}"><div class="wmain"><div><span class="wno">${esc(w.no)}</span>${gBadge(w.no)}${phonLine(w.no)}</div><div class="wru">${esc(w.ru)}${showLv ? ` <span class="lvpill ${w.level}">${w.level === "talk" ? "фразы" : w.level}</span>` : ""}</div>${w.ex ? `<div class="ex">${esc(w.ex)} — ${esc(w.exRu)}</div>` : ""}</div>
-    <div class="wact"><button class="ib" data-a="s" aria-label="Озвучить">🔊</button><button class="ib heart ${h ? "on" : ""}" data-a="h" aria-label="В блокнот">${h ? "♥" : "♡"}</button><button class="ib ok ${k ? "on" : ""}" data-a="k" aria-label="Знаю">✓</button></div></div>`;
+    <div class="wact"><button class="ib" data-a="s" aria-label="Озвучить">🔊</button>${slowBtn(w.no)}<button class="ib heart ${h ? "on" : ""}" data-a="h" aria-label="В блокнот">${h ? "♥" : "♡"}</button><button class="ib ok ${k ? "on" : ""}" data-a="k" aria-label="Знаю">✓</button></div></div>`;
 }
 // один обработчик на весь список (быстро даже на сотнях слов)
 function bindRows(box, getList, onChange) {
@@ -91,7 +91,7 @@ function viewCards() {
   const w = ws[W.ci];
   app.innerHTML = `<button class="btn ghost sm" id="bk">← К списку</button><h1 style="margin-top:14px">${lvTitle(W.lv)}: карточки</h1>
     <div class="card flip" id="fl"><div>${W.back ? esc(w.ru) : esc(w.no) + gBadge(w.no) + phonLine(w.no)}${W.back && w.ex ? `<div class="ex">${esc(w.ex)}<br>${esc(w.exRu)}</div>` : ""}<small>${W.ci + 1} / ${ws.length} · нажми, чтобы перевернуть</small></div></div>
-    <div class="chips"><button class="ib" id="sd" aria-label="Озвучить">🔊</button><button class="ib heart ${inNote(w.no) ? "on" : ""}" id="hb" aria-label="В блокнот">${inNote(w.no) ? "♥" : "♡"}</button></div>
+    <div class="chips"><button class="ib" id="sd" aria-label="Озвучить">🔊</button>${slowBtn(w.no)}<button class="ib heart ${inNote(w.no) ? "on" : ""}" id="hb" aria-label="В блокнот">${inNote(w.no) ? "♥" : "♡"}</button></div>
     <div class="chips"><button class="btn ghost" id="no" style="flex:1">Не знаю</button><button class="btn" id="yes" style="flex:1">Знаю</button></div>`;
   const next = () => { W.ci = (W.ci + 1) % ws.length; W.back = false; viewCards(); };
   $("#bk").onclick = () => { W.cards = false; viewLevel(); };

@@ -10,7 +10,7 @@ function viewNotebook() {
   const shown = m.map((x, i) => [x, i]).filter(([x]) => nbLv === "all" || nbLevel(x) === nbLv);
   const due = shown.filter(([x]) => (x.due || 0) <= now);
   if (!nbAddLv) nbAddLv = nbLv === "all" ? "my" : nbLv;
-  const card = ([x, i]) => `<div class="card"><div class="res row"><span><b>${esc(x.no)}</b>${gBadge(x.no)}<br><small class="dim">${esc(x.ru)} · ${dueTxt(x)}</small></span><span style="display:flex;gap:6px"><button class="ib" data-s="${i}" aria-label="Озвучить">🔊</button><button class="ib ok" data-r="${i}" title="Выучил" aria-label="Выучил">✓</button></span></div><input type="text" class="search" data-note="${i}" placeholder="Моя заметка" value="${esc(x.note || "")}"></div>`;
+  const card = ([x, i]) => `<div class="card"><div class="res row"><span><b>${esc(x.no)}</b>${gBadge(x.no)}<br><small class="dim">${esc(x.ru)} · ${dueTxt(x)}</small></span><span style="display:flex;gap:6px"><button class="ib" data-s="${i}" aria-label="Озвучить">🔊</button>${slowBtn(x.no)}<button class="ib ok" data-r="${i}" title="Выучил" aria-label="Выучил">✓</button></span></div><input type="text" class="search" data-note="${i}" placeholder="Моя заметка" value="${esc(x.note || "")}"></div>`;
   let list = "";
   if (!shown.length) list = `<div class="card">${m.length ? "В этом разделе пока пусто." : "Пока пусто. Нажимай ♡ на словах, «Не знаю» на карточках или проходи уроки: слова с ошибками попадут сюда сами, каждое в свой уровень."}</div>`;
   else if (nbLv === "all") list = NB_TABS.map(l => { const g = shown.filter(s => nbLevel(s[0]) === l); return g.length ? `<div class="nbh"><span class="lvpill ${l}">${nbName(l)}</span><span class="cnt">${g.length} слов</span></div>${g.map(card).join("")}` : ""; }).join("");

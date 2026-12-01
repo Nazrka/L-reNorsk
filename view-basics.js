@@ -16,12 +16,13 @@ const bindBasicsCard = () => { const b = document.getElementById("bsc"); if (b) 
 function bCard(c) {
   let ex = "";
   if (c.ex && c.compact) ex = `<div class="chips">${c.ex.map(e => `<button class="chip" data-say="${esc(e[0])}">${esc(e[0])} <small class="dim">${esc(e[1])}</small></button>`).join("")}</div>`;
-  else if (c.ex) ex = `<div class="exl">${c.ex.map(e => `<div class="exr"><button class="ib sm" data-say="${esc(e[0])}" aria-label="Озвучить">🔊</button><div><b class="no">${esc(e[0])}</b>${phonLine(e[0], true)}<small>${esc(e[1])}</small></div></div>`).join("")}</div>`;
+  else if (c.ex) ex = `<div class="exl">${c.ex.map(e => `<div class="exr"><button class="ib sm" data-say="${esc(e[0])}" aria-label="Озвучить">🔊</button>${slowBtn(e[0])}<div><b class="no">${esc(e[0])}</b>${phonLine(e[0], true)}<small>${esc(e[1])}</small></div></div>`).join("")}</div>`;
   return `<div class="card bcard"><h3>${c.t}</h3>${c.b ? `<p>${c.b}</p>` : ""}${ex}</div>`;
 }
 
 function runBasicsAct(act) {
   if (act === "phon") return openPhon("basics");
+  if (act === "myday") return go("myday");
   if (act === "dialogs") { go("games"); return viewDialogs(); }
   if (act.startsWith("rule:")) return openRule(act.slice(5));
   if (act.startsWith("tab:")) return go(act.slice(4));

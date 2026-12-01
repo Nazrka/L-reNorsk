@@ -4,7 +4,7 @@ let gTab = "rules", gOpen = "", gLv = "all", gQ = "", vQ = "", vLv = "all", vN =
 function ruleBody(t, noBtn) {
   return `<div class="rb">${t.html}
     ${typeof whereBlock === "function" ? whereBlock(t) : ""}
-    ${t.ex ? `<div class="exl">${t.ex.map(e => `<div class="exr"><button class="ib sm" data-say="${esc(e[0])}" aria-label="Озвучить">🔊</button>${phToggle(e[0])}<div><b class="no">${esc(e[0])}</b><small>${esc(e[1])}</small></div></div>`).join("")}</div>` : ""}
+    ${t.ex ? `<div class="exl">${t.ex.map(e => `<div class="exr"><button class="ib sm" data-say="${esc(e[0])}" aria-label="Озвучить">🔊</button>${slowBtn(e[0])}${phToggle(e[0])}<div><b class="no">${esc(e[0])}</b><small>${esc(e[1])}</small></div></div>`).join("")}</div>` : ""}
     ${t.tip ? `<div class="tipbox">💡 ${t.tip}</div>` : ""}
     ${noBtn ? "" : `<div class="rb-foot"><button class="btn sm" data-pr="${t.id}">✍️ Потренироваться</button></div>`}</div>`;
 }

@@ -111,16 +111,17 @@ function openStory(id) {
   stCur = id;
   app.innerHTML = `<button class="btn ghost sm" id="bk">← Назад</button><h1 style="margin-top:14px">${esc(sx(s, "title"))}</h1><p class="sub">${esc(sx(s, "ru"))}</p>
     <div class="card"><div class="story" id="story">${wrapWords(sx(s, "no"))}</div>
-    <div class="chips"><button class="btn ghost sm" id="sd">🔊 Слушать всё</button><button class="btn ghost sm" id="tg">Показать перевод текста</button></div>
+    <div class="chips"><button class="btn ghost sm" id="sd">🔊 Слушать всё</button><button class="btn ghost sm" id="sds">🐢 Медленно</button><button class="btn ghost sm" id="tg">Показать перевод текста</button></div>
     <p class="tr" id="tr" hidden>${esc(sx(s, "tr"))}</p></div>
     <p class="sub small">💡 Слова с жёлтым подчёркиванием уже в твоём блокноте.</p>
-    ${s.vocab.length ? `<h2>Разбор слов</h2><div class="card" id="vc">${s.vocab.map((v, i) => `<div class="vrow"><span><b>${esc(v[0])}</b><span>${esc(v[1])}</span></span><span style="display:flex;gap:6px"><button class="ib sm" data-vs="${i}" aria-label="Озвучить">🔊</button><button class="ib sm heart ${inNote(v[0]) ? "on" : ""}" data-vh="${i}" aria-label="В блокнот">${inNote(v[0]) ? "♥" : "♡"}</button></span></div>`).join("")}</div>
+    ${s.vocab.length ? `<h2>Разбор слов</h2><div class="card" id="vc">${s.vocab.map((v, i) => `<div class="vrow"><span><b>${esc(v[0])}</b><span>${esc(v[1])}</span></span><span style="display:flex;gap:6px"><button class="ib sm" data-vs="${i}" aria-label="Озвучить">🔊</button>${slowBtn(v[0])}<button class="ib sm heart ${inNote(v[0]) ? "on" : ""}" data-vh="${i}" aria-label="В блокнот">${inNote(v[0]) ? "♥" : "♡"}</button></span></div>`).join("")}</div>
       <button class="btn ghost" id="allv">Добавить весь разбор в блокнот</button>` : ""}
     ${s.mine ? '<div style="margin-top:14px"><button class="btn ghost" id="del">Удалить историю</button></div>' : ""}`;
   const box = $("#story");
   markNotebook(box);
   $("#bk").onclick = viewStories;
   $("#sd").onclick = () => say(sx(s, "no"));
+  $("#sds").onclick = () => say(sx(s, "no"), true);
   $("#tg").onclick = () => { const t = $("#tr"); t.hidden = !t.hidden; $("#tg").textContent = t.hidden ? "Показать перевод текста" : "Скрыть перевод текста"; };
   box.onclick = e => { const w = e.target.closest(".w"); if (!w) return; if (w.classList.contains("sel")) return closePop(); wordPopup(w, s, box); };
   app.querySelectorAll("[data-vs]").forEach(b => b.onclick = () => say(s.vocab[b.dataset.vs][0]));
