@@ -26,6 +26,12 @@ export default function App() {
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', theme === 'dark' ? '#0e1418' : '#f2f7f9');
   }, [theme]);
 
+  useEffect(() => {
+    const h = (e: Event) => setTab((e as CustomEvent<Tab>).detail);
+    window.addEventListener('goto-tab', h);
+    return () => window.removeEventListener('goto-tab', h);
+  }, []);
+
   const go = (t: string) => {
     if (t === tab) setGen(gen + 1);
     setTab(t as Tab);
