@@ -3,6 +3,8 @@ import { LEVELS, loadGrammar, type Topic } from '../lib/content';
 import { update, useProgress } from '../lib/store';
 import { useAsync } from '../lib/useAsync';
 import { say } from '../lib/audio';
+import { ClearRuleView } from '../components/ClearRule';
+import { CLEAR } from '../data/rules';
 
 export function GrammarScreen() {
   const g = useAsync(loadGrammar);
@@ -39,7 +41,7 @@ export function GrammarScreen() {
           {gr.topics.map(t => (
             <button key={t.id} className="card item" onClick={() => setOpen(t)}>
               <span className="pill">{t.lv}</span>
-              <span className="grow"><b>{t.title}</b><small className="dim">{t.lead}</small></span>
+              <span className="grow"><b>{t.title}</b>{CLEAR[t.id] && <span className="pill new">понятно ✨</span>}<small className="dim">{t.lead}</small></span>
               <span>{read[t.id] ? '✓' : '›'}</span>
             </button>
           ))}
@@ -74,6 +76,24 @@ export function RuleContent({ t, where }: { t: Topic; where?: { yes?: string[]; 
     <>
       <h1>{t.title}</h1>
       <p className="sub"><span className="pill">{t.lv}</span> {t.lead}</p>
+      {CLEAR[t.id] ? (
+        <>
+          <ClearRuleView r={CLEAR[t.id]} />
+          <details className="card more">
+            <summary>Подробнее (из старого курса)</summary>
+            <OldRule t={t} where={where} onClick={onClick} />
+          </details>
+        </>
+      ) : (
+        <OldRule t={t} where={where} onClick={onClick} />
+      )}
+    </>
+  );
+}
+
+function OldRule({ t, where, onClick }: { t: Topic; where?: { yes?: string[]; no?: string[] }; onClick: (e: React.MouseEvent) => void }) {
+  return (
+    <>
       <p className="hint">Нажми на норвежский пример, чтобы послушать.</p>
       <div className="card rule" onClick={onClick} dangerouslySetInnerHTML={{ __html: t.html }} />
       {t.tip && <div className="card tip" onClick={onClick} dangerouslySetInnerHTML={{ __html: '💡 ' + t.tip }} />}

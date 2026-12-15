@@ -160,3 +160,18 @@ details summary { cursor: pointer; }
 .tale-no .w { background: none; border: 0; padding: 1px 2px; font: inherit; color: inherit; border-radius: 6px; cursor: pointer; border-bottom: 1px dashed var(--line); }
 .tale-no .w.on { background: var(--acc); color: var(--acc-text); }
 .wordbox { min-height: 56px; }
+
+.clear h3 { margin: 0 0 6px; font-size: 16px; }
+.clear h3:not(:first-child) { margin-top: 14px; }
+.clear ul { margin: 4px 0; padding-left: 20px; }
+.clear li { margin: 4px 0; }
+.clear .gt { width: 100%; border-collapse: collapse; }
+.clear .gt td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.exbtn { background: none; border: 0; color: inherit; text-align: left; padding: 0; font: inherit; cursor: pointer; }
+.bd { margin: 10px 0; display: flex; flex-direction: column; gap: 4px; }
+.mist { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.mist:last-child { border-bottom: 0; }
+.mist .bad { color: var(--bad); }
+.mist .good { color: var(--acc); font-weight: 600; }
+.pill.new { margin-left: 8px; font-size: 11px; }
+details.more summary { cursor: pointer; font-weight: 600; }
