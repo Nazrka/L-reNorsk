@@ -175,3 +175,13 @@ details summary { cursor: pointer; }
 .mist .good { color: var(--acc); font-weight: 600; }
 .pill.new { margin-left: 8px; font-size: 11px; }
 details.more summary { cursor: pointer; font-weight: 600; }
+
+/* Произношение */
+h2.grp { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); margin: 18px 4px 6px; }
+.item.plain { background: none; border: 0; width: 100%; display: flex; align-items: center; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.exlist { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0; }
+.exrow { display: inline-flex; align-items: center; gap: 6px; }
+ul.ok, ul.no { list-style: none; padding: 0; margin: 6px 0; }
+.card.center { text-align: center; }
+.bigword { font-size: 34px; font-weight: 700; margin: 8px 0; }
+.bad { color: var(--bad); }
