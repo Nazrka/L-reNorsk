@@ -13,6 +13,8 @@ export type Ex = {
   prompt: string;
   /** Что показываем (вопрос) */
   q?: string;
+  /** Картинка из эмодзи над заданием */
+  pic?: string;
   sub?: string;
   /** Что озвучить */
   audio?: string;

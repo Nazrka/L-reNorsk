@@ -10,7 +10,10 @@ import { genderEx, pickN, type Ex } from '../lib/exercises';
 import { addXp, getProgress, learn, markDone, useProgress } from '../lib/store';
 import { assemble, explain, randomSentence, SUBJECTS, TIMES, VERBS, type Kind, type Modal, type Sentence, type Tense } from '../lib/syntax';
 import { findErrorEx, orderSet, tenseSet } from '../lib/syntaxEx';
+import { fullTest, SECTIONS } from '../lib/school';
 import { StoriesScreen } from './StoriesScreen';
+import { MiniScreen } from './MiniScreen';
+import { TalesScreen } from './TalesScreen';
 
 type View =
   | { v: 'hub' }
@@ -20,6 +23,9 @@ type View =
   | { v: 'talk'; t: TalkTopic }
   | { v: 'pics' }
   | { v: 'stories' }
+  | { v: 'school' }
+  | { v: 'tales' }
+  | { v: 'mini' }
   | { v: 'run'; title: string; make: () => Ex[] | Promise<Ex[]> };
 
 const top = () => window.scrollTo(0, 0);
@@ -36,6 +42,9 @@ export function PracticeScreen() {
     case 'talk': return <TalkTask topic={view.t} onExit={() => go({ v: 'talks' })} onDone={() => { markDone(`talk-${view.t.id}`); addXp(10); go({ v: 'talks' }); }} />;
     case 'pics': return <PicRun onBack={hub} />;
     case 'stories': return <><button className="btn ghost" onClick={hub}>← Практика</button><StoriesScreen /></>;
+    case 'mini': return <MiniScreen onBack={hub} onRun={(title, make) => go({ v: 'run', title, make })} />;
+    case 'tales': return <TalesScreen onBack={hub} />;
+    case 'school': return <School onBack={hub} onRun={(title, make) => go({ v: 'run', title, make })} />;
     case 'run': return <Run key={view.title} title={view.title} make={view.make} onBack={hub} />;
   }
 
@@ -47,6 +56,9 @@ export function PracticeScreen() {
     ['💬', 'Расскажи о себе', `${TOPICS.length} тем: семья, работа, вчера, планы…`, () => go({ v: 'talks' })],
     ['🔤', 'Порядок слов', 'Глагол на 2-м месте, вопросы, ikke, kan/vil', () => go({ v: 'run', title: 'Порядок слов', make: () => orderSet(10) })],
     ['🏷️', 'Артикли en / ei / et', 'Род существительных из твоих слов', () => go({ v: 'run', title: 'Артикли', make: articleSet })],
+    ['📝', 'Школьная проверка (Prøve)', 'Как в школе: сколько, семья, hans/hennes, min/mi, вопросы', () => go({ v: 'school' })],
+    ['🎯', 'Мини-тесты по темам', 'Короткий урок из 8 слов и 8 вопросов', () => go({ v: 'mini' })],
+    ['🧚', 'Сказки с картинками', 'Нажми на слово — увидишь перевод', () => go({ v: 'tales' })],
     ['📖', 'Истории', 'Короткие тексты с переводом и словарём', () => go({ v: 'stories' })],
   ];
   return (
@@ -293,6 +305,28 @@ function TalkList({ onBack, onOpen }: { onBack: () => void; onOpen: (t: TalkTopi
           <span className="big-ico">{t.emoji}</span>
           <span className="grow"><b>{t.title}</b><small className="dim">{F[t.focus]}</small></span>
           <span>{p.done[`talk-${t.id}`] ? '✓' : '›'}</span>
+        </button>
+      ))}
+    </>
+  );
+}
+
+function School({ onBack, onRun }: { onBack: () => void; onRun: (title: string, make: () => Ex[]) => void }) {
+  return (
+    <>
+      <button className="btn ghost" onClick={onBack}>← Практика</button>
+      <h1>Школьная проверка</h1>
+      <p className="sub">Задания как в школьной Prøve A1: пиши ответ сам, после ошибки — объяснение.</p>
+      <button className="card item" onClick={() => onRun('Полная проверка', fullTest)}>
+        <span className="big-ico">🎓</span>
+        <span className="grow"><b>Вся проверка</b><small className="dim">22 задания из всех разделов</small></span>
+        <span>›</span>
+      </button>
+      {SECTIONS.map(s => (
+        <button key={s.id} className="card item" onClick={() => onRun(s.title, s.make)}>
+          <span className="big-ico">{s.icon}</span>
+          <span className="grow"><b>{s.title}</b><small className="dim">{s.sub}</small></span>
+          <span>›</span>
         </button>
       ))}
     </>

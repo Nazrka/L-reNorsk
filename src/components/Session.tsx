@@ -73,6 +73,7 @@ function Body({ ex, locked, onAnswer }: { ex: Ex; locked: boolean; onAnswer: (v:
 
   return (
     <>
+      {ex.pic && <div className="pic">{ex.pic}</div>}
       {listen ? (
         <div className="listen">
           <button className="ib big" aria-label="Послушать" onClick={() => say(ex.audio!)}>🔊</button>

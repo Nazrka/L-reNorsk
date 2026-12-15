@@ -148,3 +148,15 @@ details summary { cursor: pointer; }
 .mist { margin: 4px 0; }
 .small { font-size: 13px; }
 .feedback .actions .btn { margin-top: 4px; }
+
+.session .pic { font-size: 44px; line-height: 1.2; text-align: center; margin: 4px 0 10px; word-break: break-word; }
+
+.tale .dots { display: flex; gap: 6px; justify-content: center; margin: 6px 0 10px; }
+.tale .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.tale .dots i.seen { background: var(--acc); opacity: .5; }
+.tale .dots i.on { background: var(--acc); transform: scale(1.3); }
+.scene-pic { font-size: 64px; line-height: 1.25; text-align: center; padding: 28px 12px; border-radius: 18px; margin-bottom: 12px; word-break: break-word; }
+.tale-no { font-size: 21px; line-height: 1.7; margin: 0 0 8px; }
+.tale-no .w { background: none; border: 0; padding: 1px 2px; font: inherit; color: inherit; border-radius: 6px; cursor: pointer; border-bottom: 1px dashed var(--line); }
+.tale-no .w.on { background: var(--acc); color: var(--acc-text); }
+.wordbox { min-height: 56px; }
