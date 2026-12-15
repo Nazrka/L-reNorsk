@@ -14,6 +14,7 @@ import { fullTest, SECTIONS } from '../lib/school';
 import { StoriesScreen } from './StoriesScreen';
 import { MiniScreen } from './MiniScreen';
 import { PronScreen } from './PronScreen';
+import { PhotoScreen } from './PhotoScreen';
 import { HelperScreen } from './HelperScreen';
 import { DialogsScreen } from './DialogsScreen';
 import { VerbsScreen } from './VerbsScreen';
@@ -32,6 +33,7 @@ type View =
   | { v: 'tales' }
   | { v: 'mini' }
   | { v: 'pron' }
+  | { v: 'photo' }
   | { v: 'helper' }
   | { v: 'dialogs' }
   | { v: 'verbs' }
@@ -62,6 +64,7 @@ export function PracticeScreen() {
     case 'dialogs': return <DialogsScreen onBack={hub} />;
     case 'verbs': return <VerbsScreen onBack={hub} onRun={(title, make) => go({ v: 'run', title, make })} />;
     case 'helper': return <HelperScreen onBack={hub} onSettings={() => window.dispatchEvent(new CustomEvent('goto-tab', { detail: 'settings' }))} />;
+    case 'photo': return <PhotoScreen onBack={hub} onSettings={() => window.dispatchEvent(new CustomEvent('goto-tab', { detail: 'settings' }))} />;
     case 'pron': return <PronScreen onBack={hub} onRun={(title, make) => go({ v: 'run', title, make })} />;
     case 'mini': return <MiniScreen onBack={hub} onRun={(title, make) => go({ v: 'run', title, make })} />;
     case 'tales': return <TalesScreen onBack={hub} />;
@@ -75,6 +78,7 @@ export function PracticeScreen() {
     ['⏳', 'Времена', 'Сейчас, вчера, уже, завтра — объяснение и тренировка', () => go({ v: 'times' })],
     ['🕵️', 'Найди ошибку', 'Исправь типичные ошибки в порядке слов и временах', () => go({ v: 'run', title: 'Найди ошибку', make: errorSet })],
     ['🖼️', 'Опиши картинку', 'Напиши, что человек делает, делал или будет делать', () => go({ v: 'pics' })],
+    ['📷', 'Опиши фото', 'Настоящие фото: напиши, что происходит, ИИ проверит', () => go({ v: 'photo' })],
     ['💬', 'Расскажи о себе', `${TOPICS.length} тем: семья, работа, вчера, планы…`, () => go({ v: 'talks' })],
     ['🔤', 'Порядок слов', 'Глагол на 2-м месте, вопросы, ikke, kan/vil', () => go({ v: 'run', title: 'Порядок слов', make: () => orderSet(10) })],
     ['🏷️', 'Артикли en / ei / et', 'Род существительных из твоих слов', () => go({ v: 'run', title: 'Артикли', make: articleSet })],
