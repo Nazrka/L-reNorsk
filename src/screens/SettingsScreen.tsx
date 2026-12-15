@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { exportProgress, importProgress, resetProgress, update, useProgress } from '../lib/store';
 import { hasPhoneVoice } from '../lib/audio';
-import { MODELS, getKey, getModel, setKey, setModel } from '../lib/ai';
+import { MODELS, getKey, getModel, providerOf, setKey, setModel } from '../lib/ai';
 
 export function SettingsScreen() {
   const p = useProgress();
@@ -47,15 +47,15 @@ export function SettingsScreen() {
       </div>
       <div className="card">
         <h3>ИИ-помощник: ключ</h3>
-        <p className="dim">Нужен ключ от ИИ-сервиса Anthropic (console.anthropic.com → API keys). Ключ хранится только на этом телефоне, в резервную копию не попадает. Запросы платные: оплачивает владелец ключа. Никому не показывай ключ.</p>
-        <input type="password" value={key} placeholder="sk-ant-…" autoComplete="off" onChange={e => setKeyText(e.target.value)} style={{ width: '100%' }} />
+        <p className="dim">Подходит ключ Google Gemini (aistudio.google.com → Get API key) или Anthropic (console.anthropic.com). Ключ хранится только на этом телефоне, в резервную копию не попадает. Запросы платные: оплачивает владелец ключа. Никому не показывай ключ.</p>
+        <input type="password" value={key} placeholder="AQ… или sk-ant-…" autoComplete="off" onChange={e => setKeyText(e.target.value)} style={{ width: '100%' }} />
         <div className="chips">
-          {MODELS.map(([id, label]) => (
+          {MODELS[providerOf(key)].map(([id, label]) => (
             <button key={id} className={`chip ${model === id ? 'on' : ''}`} onClick={() => { setModelId(id); setModel(id); }}>{label}</button>
           ))}
         </div>
         <div className="chips">
-          <button className="btn" onClick={() => { setKey(key); setKmsg(key.trim() ? 'Ключ сохранён.' : 'Ключ удалён.'); }}>Сохранить</button>
+          <button className="btn" onClick={() => { setKey(key); setModelId(getModel()); setKmsg(key.trim() ? 'Ключ сохранён.' : 'Ключ удалён.'); }}>Сохранить</button>
           <button className="btn ghost" onClick={() => { setKey(''); setKeyText(''); setKmsg('Ключ удалён.'); }}>Удалить ключ</button>
         </div>
         {kmsg && <p>{kmsg}</p>}

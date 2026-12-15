@@ -73,7 +73,7 @@ export function HelperScreen({ onBack, onSettings }: { onBack: () => void; onSet
       <div className="chat">
         {msgs.map((m, i) => (
           <div key={i} className={`bubble ${m.role}`}>
-            {m.content.split('\n').map((l, j) => <p key={j}>{l}</p>)}
+            {m.content.replace(/\*+/g, '').split('\n').map((l, j) => <p key={j}>{l}</p>)}
             {m.role === 'assistant' && mode === 'talk' && <Speak text={m.content.split('\n')[0]} />}
           </div>
         ))}
