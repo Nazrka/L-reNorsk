@@ -1,30 +1,12 @@
-// Понятные правила A1–A2 по одному шаблону:
-// зачем → когда (и когда нет) → формула → разбор предложения → частые ошибки → тренировка.
-// Ключ — id темы из старого курса: новое правило заменяет её текст (старый текст остаётся в «Подробнее»).
-import type { Ex } from '../lib/exercises';
-import { buildEx } from '../lib/exercises';
-import type { Part, Role } from '../lib/syntax';
+// Понятные правила A1–A2 по одному шаблону (см. rulesKit.ts). Ключ — id темы из старого курса.
 import { orderSet } from '../lib/syntaxEx';
+import { buildEx, p, ch, ty, gd } from './rulesKit';
+import type { ClearRule } from './rulesKit';
+import { MORE1 } from './rules2';
+import { MORE2 } from './rules3';
+export type { ClearRule } from './rulesKit';
 
-export type ClearRule = {
-  why: string;
-  yes: string[];
-  no: string[];
-  /** [название шага по-русски, схема, пример] */
-  formula: [string, string, string][];
-  breakdown: { ru: string; parts: Part[]; end?: string }[];
-  mistakes: [bad: string, good: string, why: string][];
-  practice: () => Ex[];
-};
-
-const p = (role: Role, no: string): Part => ({ role, no });
-const ch = (q: string, a: string, opts: string[], exp: string, prompt = 'Выбери правильный вариант'): Ex => ({ kind: 'choice', prompt, q, a, opts, exp, tag: 'rule' });
-const ty = (q: string, a: string, exp: string, o: Partial<Ex> = {}): Ex => ({ kind: 'type', prompt: 'Впиши пропущенное слово', q, a, exp, tag: 'rule', typo: false, ...o });
-const gd = (no: string, ru: string): Ex => ({
-  kind: 'gender', prompt: 'Какой артикль?', q: no.replace(/^(en|ei|et) /, ''), sub: ru, a: no.split(' ')[0], word: no, audio: no, exp: `${no} — ${ru}`, tag: 'rule',
-});
-
-export const CLEAR: Record<string, ClearRule> = {
+const BASE: Record<string, ClearRule> = {
   // ---------------------------------------------------------------- en / ei / et
   art: {
     why: 'В норвежском перед существительным почти всегда стоит «ярлык»: en, ei или et. Он показывает род слова и нужен, чтобы назвать один предмет («какая-то машина»). Если не знать ярлык, не получится правильно сказать ни bilen, ни min bil, ни stor bil.',
@@ -397,3 +379,5 @@ export const CLEAR: Record<string, ClearRule> = {
     ],
   },
 };
+
+export const CLEAR: Record<string, ClearRule> = { ...BASE, ...MORE1, ...MORE2 };
