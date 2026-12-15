@@ -1,32 +1,34 @@
-# React + TypeScript + Vite
+# Lære norsk
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Приложение для изучения норвежского (bokmål) для русскоговорящих: путь по уровням A1–C1, слова со звуком, понятные правила A1–A2, диалоги, истории, сказки с переводом по слову, произношение, глаголы, ИИ-помощник.
 
-Currently, two official plugins are available:
+React + TypeScript + Vite. Мобильное приложение — через Capacitor (Android).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Запуск
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```
+npm install
+npm run dev      # разработка, http://localhost:5173
+npm run build    # сборка в dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## APK для Android
+
+Локально Android SDK не нужен: в GitHub зайди в **Actions → Сборка APK → Run workflow**. Через несколько минут внизу страницы запуска появится файл `lare-norsk-apk` с `app-debug.apk`.
+
+Если собираешь у себя: `npm run build && npx cap sync android`, затем открой папку `android` в Android Studio.
+
+## ИИ-помощник
+
+Вставь ключ Google Gemini (`aistudio.google.com`) или Anthropic (`sk-ant…`) в приложении: вкладка «Ещё» → «ИИ-помощник: ключ». Ключ хранится только на устройстве.
+
+## Озвучка
+
+Записи A1 лежат в `public/audio` (пачки mp3 + `index.json`). Для остальных уровней запускается `python tools/make-audio.py A2` (нужны `edge-tts` и `mutagen`), уже сделанное докачивается из `tools/.audio-cache`.
+
+## Структура
+
+- `src/screens` — экраны, `src/components` — общие части (занятие `Session`, правила, статистика)
+- `src/data` — слова, правила (`rules*.ts`), сказки, диалоги, фонетика
+- `src/lib` — проверка ответов, упражнения, прогресс (`store.ts`), ИИ (`ai.ts`)
+- `old-site` — старая версия сайта (для справки)

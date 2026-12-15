@@ -299,8 +299,8 @@ export const MORE2: Record<string, ClearRule> = {
       { ru: 'Так холодно!', parts: [p('S', 'det'), p('V', 'er'), p('O', 'så kaldt')], end: '!' },
     ],
     mistakes: [
-      ['Først spiser jeg, så jeg går.', 'Først spiser jeg, så går jeg.', 'так → «потом»: глагол сразу за så.'],
-      ['Jeg var trøtt, så gikk jeg hjem.', 'Jeg var trøtt, så jeg gikk hjem.', 'Здесь так → «поэтому»: порядок обычный.'],
+      ['Først spiser jeg, så jeg går.', 'Først spiser jeg, så går jeg.', 'Здесь så = «потом»: глагол сразу за så.'],
+      ['Jeg var trøtt, så gikk jeg hjem.', 'Jeg var trøtt, så jeg gikk hjem.', 'Здесь så = «поэтому»: порядок обычный.'],
       ['Det er kaldt så!', 'Det er så kaldt!', 'Så стоит перед прилагательным.'],
     ],
     practice: () => [
@@ -328,7 +328,7 @@ export const MORE2: Record<string, ClearRule> = {
       { ru: 'Она дала мне книгу.', parts: [p('S', 'hun'), p('V', 'ga'), p('O', 'meg en bok')], end: '.' },
     ],
     mistakes: [
-      ['Jeg er hjemme i morgen.', 'Jeg blir hjemme i morgen.', '«Останусь дома» — bli hjemme.'],
+      ['Jeg tar leksene.', 'Jeg gjør leksene.', '«Делать уроки» — gjøre leksene, а не ta.'],
       ['Hun gav meg en bok.', 'Hun ga meg en bok.', 'gi → ga.'],
       ['Jeg har gjorde leksene.', 'Jeg har gjort leksene.', 'После har — gjort.'],
     ],

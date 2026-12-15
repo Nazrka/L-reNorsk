@@ -324,12 +324,12 @@ export const MORE1: Record<string, ClearRule> = {
   // ---------------------------------------------------------------- составные слова
   compound: {
     why: 'В норвежском любят склеивать слова в одно длинное. Правило простое: род и артикль всего слова берутся от последней части.',
-    yes: ['en kaffe + en kopp = en kaffekopp.', 'et bil + et dekk = et bildekk (по последнему слову).', 'Учи последнюю часть — и ты знаешь род всего слова.'],
+    yes: ['en kaffe + en kopp = en kaffekopp.', 'en bil + et dekk = et bildekk (род берётся от dekk).', 'Учи последнюю часть — и ты знаешь род всего слова.'],
     no: ['Первая часть на род не влияет.', 'Склеивай слова без пробела: «kaffe kopp» — ошибка, нужно kaffekopp.'],
     formula: [
       ['Последняя — en-слово', 'en + составное', 'en tannbørste (børste — en)'],
       ['Последняя — et-слово', 'et + составное', 'et norskkurs (kurs — et)'],
-      ['Последняя — ei-слово', 'ei / en', 'ei/en skolesekk'],
+      ['Последняя — ei-слово', 'ei / en', 'ei/en kjøkkendør (dør — ei-слово)'],
     ],
     breakdown: [
       { ru: 'Я пью из чашки для кофе.', parts: [p('S', 'jeg'), p('V', 'drikker'), p('P', 'av kaffekoppen')], end: '.' },
@@ -377,12 +377,12 @@ export const MORE1: Record<string, ClearRule> = {
   // ---------------------------------------------------------------- -t
   adjt: {
     why: 'Прилагательное к et-слову получает -t (stor → stort). Но есть исключения: слова на гласную, на -ig и на -sk меняются иначе.',
-    yes: ['Обычно +t: rød → rødt, god → godt, kald → kaldt.', 'На гласную: удвоение: blå → blått, grå → grått, ny → nytt.', 'На -nn: grønn → grønt, ren → rent.'],
+    yes: ['Обычно +t: rød → rødt, god → godt, kald → kaldt.', 'На гласную: удвоение: blå → blått, grå → grått, ny → nytt.', '-nn → -nt: grønn → grønt; ещё ren → rent.'],
     no: ['-ig и -sk не меняются: et vanlig hus, et norsk hus.', 'В слове на -ll убирают одну l: snill → snilt.'],
     formula: [
       ['Обычно', '+t', 'rød → rødt, god → godt'],
       ['На гласную', '+tt', 'blå → blått, ny → nytt'],
-      ['-nn', '-nt', 'grønn → grønt'],
+      ['-nn и особые', '-nn → -nt; ren → rent', 'grønn → grønt, ren → rent'],
       ['-ig, -sk', 'без изменений', 'et vanlig hus, et norsk hus'],
     ],
     breakdown: [
