@@ -1,4 +1,5 @@
 // «Мой прогресс»: серия дней, очки по дням, слова, пройденное и слабые места.
+import { TALES } from '../data/tales';
 import { dueWords, useProgress } from '../lib/store';
 
 const LABEL: Record<string, string> = {
@@ -56,7 +57,7 @@ export function Stats() {
 
       <div className="card">
         <h3>Пройдено</h3>
-        <p>Диалоги: <b>{pref('dialog-')}</b> из 35 · Истории: <b>{pref('story-')}</b> из 39 · Сказки: <b>{pref('tale-')}</b> из 8</p>
+        <p>Диалоги: <b>{pref('dialog-')}</b> из 35 · Истории: <b>{pref('story-')}</b> из 39 · Сказки: <b>{pref('tale-')}</b> из {TALES.length}</p>
         {p.placement?.level && <p className="dim">Уровень по тесту: {p.placement.level}</p>}
       </div>
 

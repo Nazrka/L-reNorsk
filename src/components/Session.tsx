@@ -24,6 +24,7 @@ export function Session({ items, retry = true, header, onAnswer, onFinish, onExi
   const [verdict, setVerdict] = useState<(Verdict & { given?: string }) | null>(null);
   const answers = useRef<Answer[]>([]);
   const [firstDone, setFirstDone] = useState(0);
+  const [pts, setPts] = useState(0);
 
   useEffect(() => {
     document.body.classList.add('focus');
@@ -40,6 +41,7 @@ export function Session({ items, retry = true, header, onAnswer, onFinish, onExi
     if (a.first) {
       setFirstDone(n => n + 1);
       recordAnswer(cur.ex.tag, v.ok);
+      if (v.ok) setPts(n => n + 1);
     }
     onAnswer?.(a);
     if (!v.ok && retry && cur.first) setQueue(q => [...q, { ex: cur.ex, first: false }]);
@@ -58,7 +60,7 @@ export function Session({ items, retry = true, header, onAnswer, onFinish, onExi
       <div className="qtop">
         <button className="ib" aria-label="Выйти" onClick={() => confirm('Выйти? Результат этого занятия не сохранится.') && onExit()}>✕</button>
         <div className="bar"><div style={{ width: `${(firstDone / items.length) * 100}%` }} /></div>
-        <small className="dim">{Math.min(firstDone + (verdict ? 0 : 1), items.length)}/{items.length}</small>
+        <small className="dim">⭐ {pts} · {Math.min(firstDone + (verdict ? 0 : 1), items.length)}/{items.length}</small>
       </div>
       {header && <small className="dim">{header}</small>}
       {!cur.first && <small className="again">Ещё раз: ты здесь ошибся</small>}

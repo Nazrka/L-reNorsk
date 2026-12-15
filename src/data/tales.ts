@@ -3,7 +3,9 @@
 export type Scene = { pic: string; bg: string; no: string; ru: string };
 export type Tale = { id: string; title: string; ru: string; level: 'A1' | 'A2'; cover: string; scenes: Scene[] };
 
-export const TALES: Tale[] = [
+import { MORE_TALES } from './tales2';
+
+const BASE_TALES: Tale[] = [
   {
     id: 'reven',
     title: 'Reven og druene',
@@ -143,3 +145,5 @@ export const TALES: Tale[] = [
     ],
   },
 ];
+
+export const TALES: Tale[] = [...BASE_TALES, ...MORE_TALES];

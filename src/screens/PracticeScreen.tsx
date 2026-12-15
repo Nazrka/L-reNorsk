@@ -125,7 +125,7 @@ function Run({ title, make, onBack }: { title: string; make: () => Ex[] | Promis
       <div className="endwrap">
         <div className="big">{res.ok === res.n ? '🎉' : res.ok / res.n >= 0.7 ? '👍' : '💪'}</div>
         <h1>{title}</h1>
-        <p>С первого раза верно: <b>{res.ok} из {res.n}</b></p>
+        <p>С первого раза верно: <b>{res.ok} из {res.n}</b> · очков: <b>⭐ {res.ok}</b></p>
         <button className="btn wide" onClick={() => { setRes(null); setItems(null); setGen(gen + 1); }}>Ещё раз</button>
         <button className="btn ghost wide" onClick={onBack}>Назад</button>
       </div>
