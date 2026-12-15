@@ -4,10 +4,11 @@ import { Speak } from '../components/Speak';
 import { shuffle } from '../lib/exercises';
 import { addXp, markDone, useProgress, type Level } from '../lib/store';
 import { useAsync } from '../lib/useAsync';
+import { MORE_DIALOGS } from '../data/dialogs2';
 
 type Step = [string, string, [string, string], [string, string], [string, string]];
 type Dialog = { icon: string; title: string; lv: Level; steps: Step[] };
-const load = () => import('../data/dialogs.json').then(m => m.default as unknown as Dialog[]);
+const load = () => import('../data/dialogs.json').then(m => [...(m.default as unknown as Dialog[]), ...(MORE_DIALOGS as Dialog[])]);
 
 export function DialogsScreen({ onBack }: { onBack: () => void }) {
   const all = useAsync(load);
