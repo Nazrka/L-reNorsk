@@ -17,6 +17,7 @@ import { PronScreen } from './PronScreen';
 import { HelperScreen } from './HelperScreen';
 import { DialogsScreen } from './DialogsScreen';
 import { VerbsScreen } from './VerbsScreen';
+import { BasicsScreen } from './BasicsScreen';
 import { TalesScreen } from './TalesScreen';
 
 type View =
@@ -34,6 +35,7 @@ type View =
   | { v: 'helper' }
   | { v: 'dialogs' }
   | { v: 'verbs' }
+  | { v: 'basics' }
   | { v: 'run'; title: string; make: () => Ex[] | Promise<Ex[]> };
 
 const top = () => window.scrollTo(0, 0);
@@ -50,6 +52,13 @@ export function PracticeScreen() {
     case 'talk': return <TalkTask topic={view.t} onExit={() => go({ v: 'talks' })} onDone={() => { markDone(`talk-${view.t.id}`); addXp(10); go({ v: 'talks' }); }} />;
     case 'pics': return <PicRun onBack={hub} />;
     case 'stories': return <><button className="btn ghost" onClick={hub}>← Практика</button><StoriesScreen /></>;
+    case 'basics': return <BasicsScreen onBack={hub} onAct={act => {
+      if (act === 'phon') go({ v: 'pron' });
+      else if (act === 'dialogs') go({ v: 'dialogs' });
+      else if (act === 'myday') go({ v: 'talks' });
+      else if (act === 'tab:stories') go({ v: 'stories' });
+      else if (act.startsWith('rule:')) window.dispatchEvent(new CustomEvent('goto-tab', { detail: 'grammar' }));
+    }} />;
     case 'dialogs': return <DialogsScreen onBack={hub} />;
     case 'verbs': return <VerbsScreen onBack={hub} onRun={(title, make) => go({ v: 'run', title, make })} />;
     case 'helper': return <HelperScreen onBack={hub} onSettings={() => window.dispatchEvent(new CustomEvent('goto-tab', { detail: 'settings' }))} />;
@@ -61,6 +70,7 @@ export function PracticeScreen() {
   }
 
   const items: [string, string, string, () => void][] = [
+    ['🚀', 'Азы для начинающих', 'Пять коротких занятий: звуки, слова, порядок слов', () => go({ v: 'basics' })],
     ['🧩', 'Конструктор предложений', 'Собери фразу и посмотри, почему слова стоят именно так', () => go({ v: 'builder' })],
     ['⏳', 'Времена', 'Сейчас, вчера, уже, завтра — объяснение и тренировка', () => go({ v: 'times' })],
     ['🕵️', 'Найди ошибку', 'Исправь типичные ошибки в порядке слов и временах', () => go({ v: 'run', title: 'Найди ошибку', make: errorSet })],
