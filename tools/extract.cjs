@@ -1,0 +1,24 @@
+const vm = require('vm'), fs = require('fs'), path = require('path');
+process.chdir(process.argv[2] || 'C:/Users/nazar/OneDrive/Рабочий стол/norsk/original');
+const html = fs.readFileSync('index.html', 'utf8');
+const files = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
+const el = () => new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitive ? () => '' : k === 'length' ? 0 : k === 'then' ? undefined : k === Symbol.iterator ? function* () {} : el(), apply: () => el(), construct: () => el(), set: () => true });
+const ctx = { console, setTimeout: () => 0, clearTimeout() {}, setInterval: () => 0, document: el(), navigator: el(), localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, addEventListener() {}, location: { hash: '' }, speechSynthesis: el(), Audio: function () { return el() }, fetch: () => new Promise(() => {}), matchMedia: () => el(), scrollTo() {}, history: el() };
+ctx.window = ctx; vm.createContext(ctx);
+for (const f of files) { try { vm.runInContext(fs.readFileSync(f, 'utf8'), ctx, { filename: f }) } catch (e) { console.log('ERR', f, e.message) } }
+const run = s => { try { return vm.runInContext(s, ctx) } catch (e) { return 'ERR ' + e.message } };
+const out = path.resolve(__dirname, '../src/data'); fs.mkdirSync(out, { recursive: true });
+const get = s => vm.runInContext(s, ctx);
+const save = (name, v) => { fs.writeFileSync(path.join(out, name + '.json'), JSON.stringify(v)); console.log(name, Array.isArray(v) ? v.length : Object.keys(v).length, Math.round(JSON.stringify(v).length / 1024) + 'KB'); };
+const words = get('allWords()').map(w => ({ no: w.no, ru: w.ru, topic: w.topic || '', ex: w.ex || '', exRu: w.exRu || '', level: w.level, ph: (() => { try { return get('PH.plain(' + JSON.stringify(w.no.replace(/^(en|ei|et|å) /, '')) + ')'); } catch { return ''; } })() }));
+save('words', words);
+save('verbs', get('VERBS'));
+save('sentences', get('SENTENCES'));
+save('build', get('BUILD'));
+save('grammar', { sections: get('GSEC'), topics: get('GTOPICS'), where: get('RULE_WHERE'), tenseHelp: get('TENSE_HELP'), a1min: get('A1_MIN') });
+save('stories', get('STORIES'));
+save('dialogs', get('DIALOGS'));
+save('phonetics', { sounds: get('PH_SOUNDS'), stressRules: get('PH_STRESS_RULES'), stressItems: get('STRESS_ITEMS'), readItems: get('READ_ITEMS'), lenItems: get('LEN_ITEMS') });
+save('basics', get('BASICS'));
+save('myday', get('MYDAY_PARTS'));
+save('vlevel', get('VLEVEL'));
