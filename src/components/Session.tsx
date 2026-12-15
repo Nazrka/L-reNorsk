@@ -4,6 +4,7 @@ import { say } from '../lib/audio';
 import { checkGender, checkTyped, norm, type Verdict } from '../lib/check';
 import type { Ex } from '../lib/exercises';
 import { genderOf } from '../lib/content';
+import { recordAnswer } from '../lib/store';
 import { Parts } from './Parts';
 
 export type Answer = { ex: Ex; ok: boolean; first: boolean };
@@ -36,7 +37,10 @@ export function Session({ items, retry = true, header, onAnswer, onFinish, onExi
     setVerdict({ ...v, given });
     const a = { ex: cur.ex, ok: v.ok, first: cur.first };
     answers.current.push(a);
-    if (a.first) setFirstDone(n => n + 1);
+    if (a.first) {
+      setFirstDone(n => n + 1);
+      recordAnswer(cur.ex.tag, v.ok);
+    }
     onAnswer?.(a);
     if (!v.ok && retry && cur.first) setQueue(q => [...q, { ex: cur.ex, first: false }]);
     if (cur.ex.audio && cur.ex.kind !== 'build') say(cur.ex.kind === 'gender' ? cur.ex.word! : cur.ex.audio);

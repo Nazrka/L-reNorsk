@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { exportProgress, importProgress, resetProgress, update, useProgress } from '../lib/store';
+import { Stats } from '../components/Stats';
 import { hasPhoneVoice } from '../lib/audio';
 import { MODELS, getKey, getModel, providerOf, setKey, setModel } from '../lib/ai';
 
@@ -30,6 +31,7 @@ export function SettingsScreen() {
 
   return (
     <>
+      <Stats />
       <h1>Настройки</h1>
       <div className="card">
         <h3>Тема</h3>

@@ -17,6 +17,10 @@ export type Progress = {
   saved: string[];
   rulesRead: Record<string, number>;
   stats: { xp: number; streak: number; lastDay: string };
+  /** по дням: очки и число ответов */
+  days: Record<string, { xp: number; n: number }>;
+  /** точность по видам заданий (только ответы с первого раза): [верно, всего] */
+  tags: Record<string, [number, number]>;
 };
 
 const KEY = 'laere-norsk';
@@ -29,6 +33,8 @@ const fresh = (): Progress => ({
   saved: [],
   rulesRead: {},
   stats: { xp: 0, streak: 0, lastDay: '' },
+  days: {},
+  tags: {},
 });
 
 const load = (): Progress => {
@@ -89,7 +95,22 @@ export function addXp(n: number) {
     const t = today();
     const y = new Date(Date.now() - DAY).toLocaleDateString('sv');
     const streak = s.stats.lastDay === t ? s.stats.streak : s.stats.lastDay === y ? s.stats.streak + 1 : 1;
-    return { ...s, stats: { xp: s.stats.xp + n, streak, lastDay: t } };
+    const d = s.days[t] ?? { xp: 0, n: 0 };
+    return { ...s, stats: { xp: s.stats.xp + n, streak, lastDay: t }, days: { ...s.days, [t]: { ...d, xp: d.xp + n } } };
+  });
+}
+
+/** Запомнить первый ответ на задание: для статистики и «слабых мест» */
+export function recordAnswer(tag: string | undefined, ok: boolean) {
+  update(s => {
+    const t = today();
+    const d = s.days[t] ?? { xp: 0, n: 0 };
+    const cur = tag ? s.tags[tag] ?? [0, 0] : null;
+    return {
+      ...s,
+      days: { ...s.days, [t]: { ...d, n: d.n + 1 } },
+      tags: tag && cur ? { ...s.tags, [tag]: [cur[0] + (ok ? 1 : 0), cur[1] + 1] } : s.tags,
+    };
   });
 }
 export const markDone = (id: string) => update(s => ({ ...s, done: { ...s.done, [id]: Date.now() } }));
