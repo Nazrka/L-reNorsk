@@ -3,8 +3,8 @@ import { useMemo, useState } from 'react';
 import { Speak } from '../components/Speak';
 import { GLOSS } from '../data/glossary';
 import { TALES, type Tale } from '../data/tales';
-import { loadVerbs, loadWords } from '../lib/content';
-import { addXp, markDone, useProgress } from '../lib/store';
+import { bare, loadVerbs, loadWords } from '../lib/content';
+import { addXp, learn, markDone, useProgress } from '../lib/store';
 import { useAsync } from '../lib/useAsync';
 
 const clean = (w: string) => w.toLowerCase().replace(/[.,!?«»:;]/g, '');
@@ -50,6 +50,8 @@ function TaleView({ tale, onBack }: { tale: Tale; onBack: () => void }) {
   const [pick, setPick] = useState<string | null>(null);
   const [tr, setTr] = useState(false);
   const lookup = useLookup();
+  const words = useAsync(loadWords);
+  const srs = useProgress().srs;
   const s = tale.scenes[i];
   const last = i === tale.scenes.length - 1;
   const go = (n: number) => { setI(n); setPick(null); setTr(false); };
@@ -78,6 +80,13 @@ function TaleView({ tale, onBack }: { tale: Tale; onBack: () => void }) {
           <>
             <b className="no">{clean(pick)}</b> <Speak text={clean(pick)} slow={false} />
             <div>{lookup(pick) ?? 'Перевода этого слова нет — посмотри перевод сцены ниже.'}</div>
+            {(() => {
+              const w = words?.find(x => bare(x.no).toLowerCase() === clean(pick));
+              if (!w) return null;
+              return srs[w.no]
+                ? <small className="dim">✓ Это слово уже в твоём повторении</small>
+                : <button className="btn ghost" onClick={() => learn(w.no, false)}>➕ В повторение ({w.no})</button>;
+            })()}
           </>
         ) : (
           'Нажми на слово, чтобы увидеть перевод.'
