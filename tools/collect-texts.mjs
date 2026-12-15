@@ -52,6 +52,10 @@ for (const m of ['dialogs2', 'tales', 'tales2', 'rules', 'rules2', 'rules3', 'to
 for (const m of ['scenes', 'talk']) {
   try { const mod = await srv.ssrLoadModule(`/src/lib/${m}.ts`); walk(mod, s => { if (/\s/.test(s)) add(s); }); } catch (e) { console.error('skip', m, e.message); }
 }
+try {
+  const { PICS } = await srv.ssrLoadModule('/src/data/pics.ts');
+  for (const p of PICS) { add(p.model); p.hints.forEach(([no]) => add(no, false)); }
+} catch (e) { console.error('skip pics', e.message); }
 await srv.close();
 const out = [...S].map(([t, o]) => [t, o.slow ? 1 : 0]);
 fs.writeFileSync(path.join(root, 'tools/texts.json'), JSON.stringify(out));

@@ -1,5 +1,6 @@
 import json
-C = json.load(open('tools/pics/cand.json', encoding='utf8')); sel = json.load(open('tools/pics/sel.json'))
+C1 = json.load(open('tools/pics/cand.json', encoding='utf8')); C2 = json.load(open('tools/pics/cand2.json', encoding='utf8'))
+sel = [(n, C1[i]) for n, i in json.load(open('tools/pics/sel.json'))] + [(n, C2[i]) for n, i in json.load(open('tools/pics/sel2.json'))]
 # n: (тема, заголовок, уровень, что на картинке (для ИИ), слова-подсказки, пример)
 D = {
 1:('Семья','Семейный обед','A1','Пятеро людей (двое взрослых и дети) сидят за накрытым столом и обедают, на столе много еды.','familie=семья|bord=стол|mat=еда|middag=обед|å spise=есть|å sitte=сидеть','Familien spiser middag. De sitter ved et bord. Det er mye mat på bordet.'),
@@ -29,15 +30,32 @@ D = {
 25:('Животные','Собаки на пляже','A2','На пляже у моря стоит мужчина и четыре собаки разных пород (бигль, такса и другие), вода и волны позади.','strand=пляж|hund=собака|bølge=волна|å leke=играть|sand=песок|eier=хозяин','En mann er på stranden med fire hunder. Hundene leker i sanden. Det er bølger i havet.'),
 26:('Животные','Кошка у окна','A1','Чёрно-белая кошка сидит у окна и смотрит наружу, за окном яркие цветы.','katt=кошка|vindu=окно|å se=смотреть|svart=чёрный|hvit=белый|blomst=цветок','En katt sitter ved vinduet. Katten er svart og hvit. Den ser ut.'),
 27:('Магазин','Овощи в магазине','A2','В отделе овощей и фруктов супермаркета лежат горки фруктов в деревянных ящиках, сотрудник раскладывает товар.','supermarked=супермаркет|frukt=фрукты|grønnsaker=овощи|ansatt=сотрудник|hylle=полка|å handle=делать покупки','Det er et supermarked. Der er mange frukter og grønnsaker. En ansatt jobber i butikken.'),
+28:('Транспорт','В поезде','A2','Молодая женщина в очках и шарфе сидит у окна в поезде, подперев щёку рукой, и смотрит в окно.','tog=поезд|vindu=окно|å reise=ехать, путешествовать|å se ut=смотреть наружу|briller=очки|tenke=думать','En kvinne sitter på toget. Hun ser ut av vinduet og tenker.'),
+29:('Путешествия','Вид на город с реки','B1','Человек в синей куртке с капюшоном стоит спиной и смотрит сверху на реку и город с красными крышами; погода пасмурная.','utsikt=вид|elv=река|by=город|hette=капюшон|overskyet=пасмурно|å betrakte=рассматривать','En person i en blå jakke står og ser ut over en by og en elv. Været er grått og skyet.'),
+30:('Здоровье','У стоматолога','B1','Пациентка в оранжевой накидке лежит в кресле, стоматолог в перчатках и маске лечит ей зубы.','tannlege=стоматолог|pasient=пациент|tann=зуб|munn=рот|å behandle=лечить|hanske=перчатка','Pasienten er hos tannlegen. Tannlegen har hansker og behandler tennene hennes.'),
+31:('Работа','Бариста','A2','Мужчина с бородой в чёрной рубашке стоит у кофемашины и готовит кофе в кафе.','kaffemaskin=кофемашина|kafé=кафе|skjegg=борода|skjorte=рубашка|å lage kaffe=готовить кофе|å jobbe=работать','En mann jobber på en kafé. Han lager kaffe på en kaffemaskin.'),
+32:('Работа','Две баристы','A2','Две женщины в фартуках — молодая и пожилая седая — вместе готовят кофе за стойкой кофейни.','forkle=фартук|sammen=вместе|å lære opp=обучать|disk=стойка|kollega=коллега|å helle=наливать','To kvinner jobber sammen i en kaffebar. De har forkle og lager kaffe. Den eldre kvinnen lærer opp den yngre.'),
+33:('Город','Велосипедист','A2','Мужчина в синей футболке и шлеме едет на велосипеде по выделенной велодорожке на городской улице, за ним ещё велосипедист.','sykkel=велосипед|sykkelsti=велодорожка|hjelm=шлем|å sykle=ехать на велосипеде|trafikk=движение|gate=улица','En mann sykler i byen. Han har hjelm. Han sykler på en sykkelsti.'),
+34:('Город','Уличные музыканты','B1','Музыканты играют на площади перед старой городской стеной, вокруг них собралась большая толпа, среди зрителей много детей.','musikant=уличный музыкант|publikum=публика|mur=стена|å spille=играть|folkemengde=толпа|å høre på=слушать','Noen musikanter spiller på en plass. Mange mennesker står rundt og hører på. Det er også barn der.'),
+35:('Природа','Сбор ягод','A2','Мама в зелёной куртке и двое детей (мальчик и девочка) сидят на корточках в лесу среди низких кустиков и собирают ягоды.','bær=ягоды|skog=лес|å plukke=собирать|mor=мама|sammen=вместе|sommer=лето','En mor og to barn plukker bær i skogen. De sitter på bakken. Det er sommer.'),
+36:('Природа','Голубика','A2','Девочка с повязкой на голове собирает ягоды с кустов, она присела и наклонилась к кустам.','blåbær=черника|jente=девочка|å plukke=собирать|busk=куст|høst=осень|å sitte på huk=сидеть на корточках','En jente plukker blåbær. Hun sitter på huk ved en busk.'),
+37:('Дом','Домашнее задание','A1','Девочка с тёмными волосами сидит за столом и пишет карандашом в тетради-пособии.','lekser=домашнее задание|blyant=карандаш|bok=книга|bord=стол|å skrive=писать|jente=девочка','Jenta gjør lekser. Hun skriver med en blyant i en bok.'),
+38:('Дом','Мальчик и кошка','A1','Улыбающийся мальчик в белой рубашке пишет за столом, рядом с ним стоит полосатая кошка.','gutt=мальчик|katt=кошка|bord=стол|å skrive=писать|å smile=улыбаться|lekser=домашнее задание','En gutt gjør lekser ved bordet. En katt står ved siden av ham. Gutten smiler.'),
+39:('Дом','Учимся вместе','A2','Женщина в жёлтой майке и девочка с хвостиками сидят за столом и вместе читают и пишут на бумаге.','mor=мама|datter=дочь|å lese=читать|papir=бумага|å hjelpe=помогать|sammen=вместе','En mor og datteren hennes sitter ved et bord. De leser og skriver sammen. Moren hjelper datteren.'),
+40:('Погода','Дождь на улице','B1','Оживлённая улица в большом городе в дождь: много людей с разноцветными зонтами, высокие дома и яркие вывески.','regn=дождь|paraply=зонт|gate=улица|folkemengde=толпа|å regne=идти (о дожде)|skilt=вывеска','Det regner i byen. Det er mange mennesker på gaten, og de har paraplyer i mange farger.'),
+41:('Погода','Дождливый день','B1','Двое прохожих с зонтами идут по мокрой городской улице; позади видны дома и вывеска.','våt=мокрый|paraply=зонт|jakke=куртка|å gå=идти|vær=погода|grå=серый','Det regner, og to personer går på en våt gate. De har paraplyer og jakker.'),
+42:('Технологии','Работа в кафе','A2','Светловолосая женщина в очках сидит в кафе перед ноутбуком и что-то говорит; на столе стоят стакан и фрукты.','bærbar pc=ноутбук|kafé=кафе|å snakke=говорить|frukt=фрукты|glass=стакан|å jobbe=работать','En kvinne sitter på en kafé med en bærbar pc. Hun snakker. Det er frukt og et glass på bordet.'),
+43:('Семья','Мама, дети и телефон','B1','Беременная мама держит телефон, а девочка и маленький мальчик смотрят на экран вместе с ней.','gravid=беременная|mobiltelefon=мобильный телефон|skjerm=экран|å se på=смотреть|barn=ребёнок|å sitte=сидеть','En gravid mor sitter med to barn. De ser sammen på en mobiltelefon.'),
+44:('Технологии','Кофе и ноутбук','A2','Женщина сидит за столом в кафе, держит чашку и телефон, рядом открыт ноутбук и стоит тарелка.','kopp=чашка|mobil=телефон|bærbar pc=ноутбук|bord=стол|å drikke=пить|pause=перерыв','En kvinne sitter ved et bord på en kafé. Hun drikker kaffe og ser på mobilen. Hun har en bærbar pc på bordet.'),
 }
 LIC = lambda l: l.replace('Public domain', 'общественное достояние')
 out = []
-for n, i in sel:
-    t, ti, lv, about, hints, model = D[n]; c = C[i]
-    a = c['author'].replace('\n', ' ').strip()
+for n, c in sel:
+    t, ti, lv, about, hints, model = D[n]
+    a = c['author'].replace('\n', ' ').replace('No machine-readable author provided. ', '').strip()
     out.append(dict(id=f'p{n:02d}', topic=t, title=ti, level=lv, about=about,
         hints=[h.split('=') for h in hints.split('|')], model=model,
         credit=dict(author=a, lic=c['lic'], url=c['page'])))
-s = "// Фото со свободными лицензиями (Wikimedia Commons). Файлы: public/pics/<id>.webp. Описания — для проверки ИИ.\nexport type Pic = {\n  id: string; topic: string; title: string; level: 'A1' | 'A2'; about: string;\n  hints: [string, string][]; model: string; credit: { author: string; lic: string; url: string };\n};\n\nexport const PICS: Pic[] = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n"
+s = "// Фото со свободными лицензиями (Wikimedia Commons). Файлы: public/pics/<id>.webp. Описания — для проверки ИИ.\nexport type Pic = {\n  id: string; topic: string; title: string; level: 'A1' | 'A2' | 'B1'; about: string;\n  hints: [string, string][]; model: string; credit: { author: string; lic: string; url: string };\n};\n\nexport const PICS: Pic[] = " + json.dumps(out, ensure_ascii=False, indent=1) + ";\n"
 open('src/data/pics.ts', 'w', encoding='utf8').write(s)
 print(len(out))

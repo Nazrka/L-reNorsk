@@ -1,6 +1,6 @@
 // Фото со свободными лицензиями (Wikimedia Commons). Файлы: public/pics/<id>.webp. Описания — для проверки ИИ.
 export type Pic = {
-  id: string; topic: string; title: string; level: 'A1' | 'A2'; about: string;
+  id: string; topic: string; title: string; level: 'A1' | 'A2' | 'B1'; about: string;
   hints: [string, string][]; model: string; credit: { author: string; lic: string; url: string };
 };
 
@@ -1056,6 +1056,669 @@ export const PICS: Pic[] = [
    "author": "Bdx",
    "lic": "CC0",
    "url": "https://commons.wikimedia.org/wiki/File:Interior_of_Maxima_supermarket_in_Molas_Shopping_Centre,_Kaunas,_May_2026_1.jpg"
+  }
+ },
+ {
+  "id": "p28",
+  "topic": "Транспорт",
+  "title": "В поезде",
+  "level": "A2",
+  "about": "Молодая женщина в очках и шарфе сидит у окна в поезде, подперев щёку рукой, и смотрит в окно.",
+  "hints": [
+   [
+    "tog",
+    "поезд"
+   ],
+   [
+    "vindu",
+    "окно"
+   ],
+   [
+    "å reise",
+    "ехать, путешествовать"
+   ],
+   [
+    "å se ut",
+    "смотреть наружу"
+   ],
+   [
+    "briller",
+    "очки"
+   ],
+   [
+    "tenke",
+    "думать"
+   ]
+  ],
+  "model": "En kvinne sitter på toget. Hun ser ut av vinduet og tenker.",
+  "credit": {
+   "author": "Trougnouf",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bruges,_BE_(DSCF4814)_Passenger_looking_through_the_window_in_an_SNCB_train_from_Brussels.jpg"
+  }
+ },
+ {
+  "id": "p29",
+  "topic": "Путешествия",
+  "title": "Вид на город с реки",
+  "level": "B1",
+  "about": "Человек в синей куртке с капюшоном стоит спиной и смотрит сверху на реку и город с красными крышами; погода пасмурная.",
+  "hints": [
+   [
+    "utsikt",
+    "вид"
+   ],
+   [
+    "elv",
+    "река"
+   ],
+   [
+    "by",
+    "город"
+   ],
+   [
+    "hette",
+    "капюшон"
+   ],
+   [
+    "overskyet",
+    "пасмурно"
+   ],
+   [
+    "å betrakte",
+    "рассматривать"
+   ]
+  ],
+  "model": "En person i en blå jakke står og ser ut over en by og en elv. Været er grått og skyet.",
+  "credit": {
+   "author": "Marek Ślusarczyk (Tupungato) Photo portfolio",
+   "lic": "CC BY 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:009_Sightseeing_in_the_rain_in_Porto,_Portugal_-_tourist_with_outdoor_jacket_hood_visiting_a_viewpoint.jpg"
+  }
+ },
+ {
+  "id": "p30",
+  "topic": "Здоровье",
+  "title": "У стоматолога",
+  "level": "B1",
+  "about": "Пациентка в оранжевой накидке лежит в кресле, стоматолог в перчатках и маске лечит ей зубы.",
+  "hints": [
+   [
+    "tannlege",
+    "стоматолог"
+   ],
+   [
+    "pasient",
+    "пациент"
+   ],
+   [
+    "tann",
+    "зуб"
+   ],
+   [
+    "munn",
+    "рот"
+   ],
+   [
+    "å behandle",
+    "лечить"
+   ],
+   [
+    "hanske",
+    "перчатка"
+   ]
+  ],
+  "model": "Pasienten er hos tannlegen. Tannlegen har hansker og behandler tennene hennes.",
+  "credit": {
+   "author": "Shixart1985",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Dentist_adjusting_braces_to_patient.jpg"
+  }
+ },
+ {
+  "id": "p31",
+  "topic": "Работа",
+  "title": "Бариста",
+  "level": "A2",
+  "about": "Мужчина с бородой в чёрной рубашке стоит у кофемашины и готовит кофе в кафе.",
+  "hints": [
+   [
+    "kaffemaskin",
+    "кофемашина"
+   ],
+   [
+    "kafé",
+    "кафе"
+   ],
+   [
+    "skjegg",
+    "борода"
+   ],
+   [
+    "skjorte",
+    "рубашка"
+   ],
+   [
+    "å lage kaffe",
+    "готовить кофе"
+   ],
+   [
+    "å jobbe",
+    "работать"
+   ]
+  ],
+  "model": "En mann jobber på en kafé. Han lager kaffe på en kaffemaskin.",
+  "credit": {
+   "author": "Shixart1985",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Barista_prepares_coffee_in_modern_caf%C3%A9_with_steam_rising_during_busy_morning_hours.jpg"
+  }
+ },
+ {
+  "id": "p32",
+  "topic": "Работа",
+  "title": "Две баристы",
+  "level": "A2",
+  "about": "Две женщины в фартуках — молодая и пожилая седая — вместе готовят кофе за стойкой кофейни.",
+  "hints": [
+   [
+    "forkle",
+    "фартук"
+   ],
+   [
+    "sammen",
+    "вместе"
+   ],
+   [
+    "å lære opp",
+    "обучать"
+   ],
+   [
+    "disk",
+    "стойка"
+   ],
+   [
+    "kollega",
+    "коллега"
+   ],
+   [
+    "å helle",
+    "наливать"
+   ]
+  ],
+  "model": "To kvinner jobber sammen i en kaffebar. De har forkle og lager kaffe. Den eldre kvinnen lærer opp den yngre.",
+  "credit": {
+   "author": "Seattle City Council from Seattle",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Sally_Bagshaw_-_Barista_for_a_Day_(35708812171).jpg"
+  }
+ },
+ {
+  "id": "p33",
+  "topic": "Город",
+  "title": "Велосипедист",
+  "level": "A2",
+  "about": "Мужчина в синей футболке и шлеме едет на велосипеде по выделенной велодорожке на городской улице, за ним ещё велосипедист.",
+  "hints": [
+   [
+    "sykkel",
+    "велосипед"
+   ],
+   [
+    "sykkelsti",
+    "велодорожка"
+   ],
+   [
+    "hjelm",
+    "шлем"
+   ],
+   [
+    "å sykle",
+    "ехать на велосипеде"
+   ],
+   [
+    "trafikk",
+    "движение"
+   ],
+   [
+    "gate",
+    "улица"
+   ]
+  ],
+  "model": "En mann sykler i byen. Han har hjelm. Han sykler på en sykkelsti.",
+  "credit": {
+   "author": "Jim.henderson",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Jay_Sands_rush_hour_jeh.jpg"
+  }
+ },
+ {
+  "id": "p34",
+  "topic": "Город",
+  "title": "Уличные музыканты",
+  "level": "B1",
+  "about": "Музыканты играют на площади перед старой городской стеной, вокруг них собралась большая толпа, среди зрителей много детей.",
+  "hints": [
+   [
+    "musikant",
+    "уличный музыкант"
+   ],
+   [
+    "publikum",
+    "публика"
+   ],
+   [
+    "mur",
+    "стена"
+   ],
+   [
+    "å spille",
+    "играть"
+   ],
+   [
+    "folkemengde",
+    "толпа"
+   ],
+   [
+    "å høre på",
+    "слушать"
+   ]
+  ],
+  "model": "Noen musikanter spiller på en plass. Mange mennesker står rundt og hører på. Det er også barn der.",
+  "credit": {
+   "author": "AdilElouarti",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:A_young_girl%27s_fascination_with_a_street_musician_in_Bab_Boujloud_Square,_Fes..jpg"
+  }
+ },
+ {
+  "id": "p35",
+  "topic": "Природа",
+  "title": "Сбор ягод",
+  "level": "A2",
+  "about": "Мама в зелёной куртке и двое детей (мальчик и девочка) сидят на корточках в лесу среди низких кустиков и собирают ягоды.",
+  "hints": [
+   [
+    "bær",
+    "ягоды"
+   ],
+   [
+    "skog",
+    "лес"
+   ],
+   [
+    "å plukke",
+    "собирать"
+   ],
+   [
+    "mor",
+    "мама"
+   ],
+   [
+    "sammen",
+    "вместе"
+   ],
+   [
+    "sommer",
+    "лето"
+   ]
+  ],
+  "model": "En mor og to barn plukker bær i skogen. De sitter på bakken. Det er sommer.",
+  "credit": {
+   "author": "Forest Service Alaska Region, USDA",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Chugach_NF_General_Pics_(30130751816).jpg"
+  }
+ },
+ {
+  "id": "p36",
+  "topic": "Природа",
+  "title": "Голубика",
+  "level": "A2",
+  "about": "Девочка с повязкой на голове собирает ягоды с кустов, она присела и наклонилась к кустам.",
+  "hints": [
+   [
+    "blåbær",
+    "черника"
+   ],
+   [
+    "jente",
+    "девочка"
+   ],
+   [
+    "å plukke",
+    "собирать"
+   ],
+   [
+    "busk",
+    "куст"
+   ],
+   [
+    "høst",
+    "осень"
+   ],
+   [
+    "å sitte på huk",
+    "сидеть на корточках"
+   ]
+  ],
+  "model": "En jente plukker blåbær. Hun sitter på huk ved en busk.",
+  "credit": {
+   "author": "U.S. Forest Service- Pacific Northwest Region",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Tribal_berry_picking_area_Surprise_Lake_(36361177573).jpg"
+  }
+ },
+ {
+  "id": "p37",
+  "topic": "Дом",
+  "title": "Домашнее задание",
+  "level": "A1",
+  "about": "Девочка с тёмными волосами сидит за столом и пишет карандашом в тетради-пособии.",
+  "hints": [
+   [
+    "lekser",
+    "домашнее задание"
+   ],
+   [
+    "blyant",
+    "карандаш"
+   ],
+   [
+    "bok",
+    "книга"
+   ],
+   [
+    "bord",
+    "стол"
+   ],
+   [
+    "å skrive",
+    "писать"
+   ],
+   [
+    "jente",
+    "девочка"
+   ]
+  ],
+  "model": "Jenta gjør lekser. Hun skriver med en blyant i en bok.",
+  "credit": {
+   "author": "Shixart1985",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Child_studies_and_writes_in_notebook_at_a_table_with_focus_and_concentration_in_a_bright_indoor_setting.jpg"
+  }
+ },
+ {
+  "id": "p38",
+  "topic": "Дом",
+  "title": "Мальчик и кошка",
+  "level": "A1",
+  "about": "Улыбающийся мальчик в белой рубашке пишет за столом, рядом с ним стоит полосатая кошка.",
+  "hints": [
+   [
+    "gutt",
+    "мальчик"
+   ],
+   [
+    "katt",
+    "кошка"
+   ],
+   [
+    "bord",
+    "стол"
+   ],
+   [
+    "å skrive",
+    "писать"
+   ],
+   [
+    "å smile",
+    "улыбаться"
+   ],
+   [
+    "lekser",
+    "домашнее задание"
+   ]
+  ],
+  "model": "En gutt gjør lekser ved bordet. En katt står ved siden av ham. Gutten smiler.",
+  "credit": {
+   "author": "Europäische Kommission - Audiovisueller Dienst, Jennifer Jacquemart, Yügen, CE -",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Containment_measures_in_Brussels_-_Home_isolation_(P-043027-00-06).jpg"
+  }
+ },
+ {
+  "id": "p39",
+  "topic": "Дом",
+  "title": "Учимся вместе",
+  "level": "A2",
+  "about": "Женщина в жёлтой майке и девочка с хвостиками сидят за столом и вместе читают и пишут на бумаге.",
+  "hints": [
+   [
+    "mor",
+    "мама"
+   ],
+   [
+    "datter",
+    "дочь"
+   ],
+   [
+    "å lese",
+    "читать"
+   ],
+   [
+    "papir",
+    "бумага"
+   ],
+   [
+    "å hjelpe",
+    "помогать"
+   ],
+   [
+    "sammen",
+    "вместе"
+   ]
+  ],
+  "model": "En mor og datteren hennes sitter ved et bord. De leser og skriver sammen. Moren hjelper datteren.",
+  "credit": {
+   "author": "Kwameghana(Bright Kwame Ayisi)",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Homework_01.jpg"
+  }
+ },
+ {
+  "id": "p40",
+  "topic": "Погода",
+  "title": "Дождь на улице",
+  "level": "B1",
+  "about": "Оживлённая улица в большом городе в дождь: много людей с разноцветными зонтами, высокие дома и яркие вывески.",
+  "hints": [
+   [
+    "regn",
+    "дождь"
+   ],
+   [
+    "paraply",
+    "зонт"
+   ],
+   [
+    "gate",
+    "улица"
+   ],
+   [
+    "folkemengde",
+    "толпа"
+   ],
+   [
+    "å regne",
+    "идти (о дожде)"
+   ],
+   [
+    "skilt",
+    "вывеска"
+   ]
+  ],
+  "model": "Det regner i byen. Det er mange mennesker på gaten, og de har paraplyer i mange farger.",
+  "credit": {
+   "author": "玄史生",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:People_with_Umbrellas_Walking_into_Hanzhong_Street,_Taipei_20160610.jpg"
+  }
+ },
+ {
+  "id": "p41",
+  "topic": "Погода",
+  "title": "Дождливый день",
+  "level": "B1",
+  "about": "Двое прохожих с зонтами идут по мокрой городской улице; позади видны дома и вывеска.",
+  "hints": [
+   [
+    "våt",
+    "мокрый"
+   ],
+   [
+    "paraply",
+    "зонт"
+   ],
+   [
+    "jakke",
+    "куртка"
+   ],
+   [
+    "å gå",
+    "идти"
+   ],
+   [
+    "vær",
+    "погода"
+   ],
+   [
+    "grå",
+    "серый"
+   ]
+  ],
+  "model": "Det regner, og to personer går på en våt gate. De har paraplyer og jakker.",
+  "credit": {
+   "author": "Alsafrata assumed (based on copyright claim",
+   "lic": "CC BY 2.5",
+   "url": "https://commons.wikimedia.org/wiki/File:Rain_Umbrella_01.JPG"
+  }
+ },
+ {
+  "id": "p42",
+  "topic": "Технологии",
+  "title": "Работа в кафе",
+  "level": "A2",
+  "about": "Светловолосая женщина в очках сидит в кафе перед ноутбуком и что-то говорит; на столе стоят стакан и фрукты.",
+  "hints": [
+   [
+    "bærbar pc",
+    "ноутбук"
+   ],
+   [
+    "kafé",
+    "кафе"
+   ],
+   [
+    "å snakke",
+    "говорить"
+   ],
+   [
+    "frukt",
+    "фрукты"
+   ],
+   [
+    "glass",
+    "стакан"
+   ],
+   [
+    "å jobbe",
+    "работать"
+   ]
+  ],
+  "model": "En kvinne sitter på en kafé med en bærbar pc. Hun snakker. Det er frukt og et glass på bordet.",
+  "credit": {
+   "author": "Shixart1985",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Woman_talks_on_laptop_in_a_cafe_while_sitting_at_a_wooden_table_surrounded_by_fruit.jpg"
+  }
+ },
+ {
+  "id": "p43",
+  "topic": "Семья",
+  "title": "Мама, дети и телефон",
+  "level": "B1",
+  "about": "Беременная мама держит телефон, а девочка и маленький мальчик смотрят на экран вместе с ней.",
+  "hints": [
+   [
+    "gravid",
+    "беременная"
+   ],
+   [
+    "mobiltelefon",
+    "мобильный телефон"
+   ],
+   [
+    "skjerm",
+    "экран"
+   ],
+   [
+    "å se på",
+    "смотреть"
+   ],
+   [
+    "barn",
+    "ребёнок"
+   ],
+   [
+    "å sitte",
+    "сидеть"
+   ]
+  ],
+  "model": "En gravid mor sitter med to barn. De ser sammen på en mobiltelefon.",
+  "credit": {
+   "author": "Shixart1985",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Parent_and_two_children_look_at_a_smartphone_together_at_home.jpg"
+  }
+ },
+ {
+  "id": "p44",
+  "topic": "Технологии",
+  "title": "Кофе и ноутбук",
+  "level": "A2",
+  "about": "Женщина сидит за столом в кафе, держит чашку и телефон, рядом открыт ноутбук и стоит тарелка.",
+  "hints": [
+   [
+    "kopp",
+    "чашка"
+   ],
+   [
+    "mobil",
+    "телефон"
+   ],
+   [
+    "bærbar pc",
+    "ноутбук"
+   ],
+   [
+    "bord",
+    "стол"
+   ],
+   [
+    "å drikke",
+    "пить"
+   ],
+   [
+    "pause",
+    "перерыв"
+   ]
+  ],
+  "model": "En kvinne sitter ved et bord på en kafé. Hun drikker kaffe og ser på mobilen. Hun har en bærbar pc på bordet.",
+  "credit": {
+   "author": "Shixart1985",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Woman_sitting_in_cafe_enjoying_coffee_and_using_smartphone_while_laptop_rests_on_table.jpg"
   }
  }
 ];
