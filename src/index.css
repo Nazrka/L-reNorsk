@@ -193,3 +193,4 @@ ul.ok, ul.no { list-style: none; padding: 0; margin: 6px 0; }
 .bubble.user { align-self: flex-end; background: var(--acc); color: var(--acc-text); border-color: transparent; }
 .chatin { position: sticky; bottom: 70px; display: flex; gap: 8px; background: var(--bg, inherit); padding: 6px 0; }
 .chatin textarea { flex: 1; border-radius: 12px; padding: 8px; border: 1px solid var(--line); background: var(--card); color: inherit; font: inherit; }
+.card.wrongopt { border-color: var(--bad); }

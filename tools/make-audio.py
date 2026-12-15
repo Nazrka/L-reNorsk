@@ -49,7 +49,7 @@ sem = asyncio.Semaphore(2)
 async def tts(h, text, rate):
     f = cache / f"{h}{'s' if rate != '+0%' else ''}.mp3"   # уже сделанное не повторяем
     if f.exists(): return f.read_bytes()
-    for attempt in range(8):
+    for attempt in range(40):
         try:
             async with sem:
                 buf = bytearray()
@@ -60,7 +60,7 @@ async def tts(h, text, rate):
                 f.write_bytes(buf)
                 return bytes(buf)
         except Exception:
-            await asyncio.sleep(2 + attempt * 3)
+            await asyncio.sleep(min(30, 2 + attempt * 3))
     return None
 
 async def one(h, text):

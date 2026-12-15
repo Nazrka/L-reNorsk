@@ -15,6 +15,8 @@ import { StoriesScreen } from './StoriesScreen';
 import { MiniScreen } from './MiniScreen';
 import { PronScreen } from './PronScreen';
 import { HelperScreen } from './HelperScreen';
+import { DialogsScreen } from './DialogsScreen';
+import { VerbsScreen } from './VerbsScreen';
 import { TalesScreen } from './TalesScreen';
 
 type View =
@@ -30,6 +32,8 @@ type View =
   | { v: 'mini' }
   | { v: 'pron' }
   | { v: 'helper' }
+  | { v: 'dialogs' }
+  | { v: 'verbs' }
   | { v: 'run'; title: string; make: () => Ex[] | Promise<Ex[]> };
 
 const top = () => window.scrollTo(0, 0);
@@ -46,6 +50,8 @@ export function PracticeScreen() {
     case 'talk': return <TalkTask topic={view.t} onExit={() => go({ v: 'talks' })} onDone={() => { markDone(`talk-${view.t.id}`); addXp(10); go({ v: 'talks' }); }} />;
     case 'pics': return <PicRun onBack={hub} />;
     case 'stories': return <><button className="btn ghost" onClick={hub}>← Практика</button><StoriesScreen /></>;
+    case 'dialogs': return <DialogsScreen onBack={hub} />;
+    case 'verbs': return <VerbsScreen onBack={hub} onRun={(title, make) => go({ v: 'run', title, make })} />;
     case 'helper': return <HelperScreen onBack={hub} onSettings={() => window.dispatchEvent(new CustomEvent('goto-tab', { detail: 'settings' }))} />;
     case 'pron': return <PronScreen onBack={hub} onRun={(title, make) => go({ v: 'run', title, make })} />;
     case 'mini': return <MiniScreen onBack={hub} onRun={(title, make) => go({ v: 'run', title, make })} />;
@@ -63,6 +69,8 @@ export function PracticeScreen() {
     ['🔤', 'Порядок слов', 'Глагол на 2-м месте, вопросы, ikke, kan/vil', () => go({ v: 'run', title: 'Порядок слов', make: () => orderSet(10) })],
     ['🏷️', 'Артикли en / ei / et', 'Род существительных из твоих слов', () => go({ v: 'run', title: 'Артикли', make: articleSet })],
     ['📝', 'Школьная проверка (Prøve)', 'Как в школе: сколько, семья, hans/hennes, min/mi, вопросы', () => go({ v: 'school' })],
+    ['🗨️', 'Диалоги', '35 разговоров: кафе, магазин, врач, такси… выбери ответ', () => go({ v: 'dialogs' })],
+    ['🔁', 'Глаголы', '857 глаголов: формы, поиск, тренировка времён', () => go({ v: 'verbs' })],
     ['🤖', 'ИИ-помощник', 'Разговор, проверка текста, объяснения (нужен ключ в Настройках)', () => go({ v: 'helper' })],
     ['🗣️', 'Произношение', 'Звуки, долгие и краткие гласные, ударение, запись голоса', () => go({ v: 'pron' })],
     ['🎯', 'Мини-тесты по темам', 'Короткий урок из 8 слов и 8 вопросов', () => go({ v: 'mini' })],
