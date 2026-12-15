@@ -319,7 +319,7 @@ function School({ onBack, onRun }: { onBack: () => void; onRun: (title: string, 
       <p className="sub">Задания как в школьной Prøve A1: пиши ответ сам, после ошибки — объяснение.</p>
       <button className="card item" onClick={() => onRun('Полная проверка', fullTest)}>
         <span className="big-ico">🎓</span>
-        <span className="grow"><b>Вся проверка</b><small className="dim">22 задания из всех разделов</small></span>
+        <span className="grow"><b>Вся проверка</b><small className="dim">25 заданий из разных разделов</small></span>
         <span>›</span>
       </button>
       {SECTIONS.map(s => (

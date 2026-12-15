@@ -276,6 +276,75 @@ export function priceSet(n = 8): Ex[] {
   });
 }
 
+
+// ---------- 8. Собери правильное предложение ----------
+const SENT: [string, string][] = [
+  ['Mali handler mat.', 'Мали покупает продукты.'],
+  ['Mali går på butikken etter norskkurset.', 'Мали идёт в магазин после курса норвежского.'],
+  ['Mali finner ikke ris.', 'Мали не находит рис.'],
+  ['Mali legger alle varene i handlevogna.', 'Мали кладёт все продукты в тележку.'],
+  ['Mali kommer hjem klokka kvart over tre.', 'Мали приходит домой в четверть четвёртого.'],
+  ['Mali begynner å lage middag klokka fire.', 'Мали начинает готовить ужин в четыре часа.'],
+  ['Mali gjør lekser etter middagen.', 'Мали делает уроки после ужина.'],
+  ['Mali tenker hver dag på familien.', 'Мали каждый день думает о семье.'],
+  ['Farid spiser bollen i pausen.', 'Фарид ест булочку на перемене.'],
+  ['Ali bor i Oslo.', 'Али живёт в Осло.'],
+  ['Halina kjøper brød i butikken.', 'Халина покупает хлеб в магазине.'],
+  ['Kåre går på norskkurs hver dag.', 'Коре ходит на курс норвежского каждый день.'],
+  ['Mali betaler i kassa.', 'Мали платит в кассе.'],
+  ['Farid lager middag klokka fem.', 'Фарид готовит ужин в пять часов.'],
+];
+export function sentenceSet(n = 8): Ex[] {
+  return pickN(SENT, n).map(([no, ru]) => {
+    const words = no.replace('.', '').split(' ');
+    return {
+      kind: 'build' as const,
+      tag: 'school',
+      prompt: 'Составь правильное предложение. Начни с большой буквы, в конце точка.',
+      q: ru,
+      a: no,
+      tiles: shuffle(words),
+      audio: no,
+      exp: 'Глагол стоит на 2-м месте. Если предложение начинается не с «кто», то «кто» идёт после глагола. ikke — после глагола.',
+    };
+  });
+}
+
+// ---------- 9. Слова перед чтением (Før lesing) ----------
+const PRE: [string, string][] = [
+  ['føler', 'чувствует'],
+  ['gjøre folk rundt seg fornøyde', 'радовать окружающих людей'],
+  ['så strenge', 'такие строгие'],
+  ['kontrollerer', 'контролирует'],
+  ['i begynnelsen', 'вначале, в начале'],
+  ['fanget', 'в ловушке, пойманный'],
+  ['skam', 'стыд'],
+  ['skjuler', 'скрывает, прячет'],
+  ['annerledes', 'по-другому, иначе'],
+  ['enklere', 'проще'],
+  ['ikke være stygg mot noen', 'не обижать, не быть злым с кем-то'],
+  ['travelt', 'в спешке, занят'],
+  ['skade', 'вред, навредить'],
+  ['tvangsekteskap', 'принудительный брак'],
+  ['støtte', 'поддержка'],
+  ['anonym', 'анонимный'],
+];
+export function preSet(n = 8): Ex[] {
+  return pickN(PRE, n).map(([no, ru]) => {
+    const wrong = pickN(PRE.filter(p => p[0] !== no), 3).map(p => p[1]);
+    return {
+      kind: 'choice' as const,
+      tag: 'school',
+      prompt: 'Что значит это слово или выражение?',
+      q: no,
+      a: ru,
+      opts: shuffle([ru, ...wrong]),
+      audio: no,
+      exp: `${no} — ${ru}`,
+    };
+  });
+}
+
 // ---------- Разделы ----------
 export type Section = { id: string; icon: string; title: string; sub: string; make: () => Ex[] };
 export const SECTIONS: Section[] = [
@@ -285,10 +354,12 @@ export const SECTIONS: Section[] = [
   { id: 'hans', icon: '👩', title: 'hans или hennes', sub: 'Halina har en mann → mannen hennes', make: () => hansSet(8) },
   { id: 'poss', icon: '💬', title: 'min / mi / mitt / mine', sub: 'и din / di / ditt / dine', make: () => possSet(10) },
   { id: 'ask', icon: '❓', title: 'Напиши вопрос', sub: 'Safia er 19 år → Hvor gammel er Safia?', make: () => questionSet(7) },
+  { id: 'sent', icon: '🧱', title: 'Собери предложение', sub: 'handler · mat · Mali → Mali handler mat.', make: () => sentenceSet(8) },
+  { id: 'pre', icon: '📚', title: 'Слова перед чтением', sub: 'føler, skam, støtte, anonym…', make: () => preSet(8) },
   { id: 'price', icon: '💰', title: 'Цены', sub: 'Bananen koster 5 kroner', make: () => priceSet(8) },
 ];
 
 /** Полная проверка: по 3–4 задания из каждого раздела, как в школьной Prøve */
 export function fullTest(): Ex[] {
-  return [countSet(3), definiteSet(3), familySet(3), hansSet(3), possSet(4), questionSet(3), priceSet(3)].flat();
+  return [countSet(3), definiteSet(3), familySet(3), hansSet(3), possSet(4), questionSet(3), priceSet(3), sentenceSet(3)].flat();
 }
