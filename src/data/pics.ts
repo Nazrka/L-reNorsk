@@ -1599,7 +1599,7 @@ export const PICS: Pic[] = [
   ],
   "model": "Det regner, og to personer går på en våt gate. De har paraplyer og jakker.",
   "credit": {
-   "author": "Alsafrata assumed (based on copyright claim",
+   "author": "Alsafrat",
    "lic": "CC BY 2.5",
    "url": "https://commons.wikimedia.org/wiki/File:Rain_Umbrella_01.JPG"
   }
@@ -1719,6 +1719,513 @@ export const PICS: Pic[] = [
    "author": "Shixart1985",
    "lic": "CC BY 2.0",
    "url": "https://commons.wikimedia.org/wiki/File:Woman_sitting_in_cafe_enjoying_coffee_and_using_smartphone_while_laptop_rests_on_table.jpg"
+  }
+ },
+ {
+  "id": "p45",
+  "topic": "Природа",
+  "title": "Северное сияние",
+  "level": "A2",
+  "about": "Ночью двое людей стоят рядом с машиной и смотрят на зелёное и розовое северное сияние в тёмном небе со звёздами.",
+  "hints": [
+   [
+    "nordlys",
+    "северное сияние"
+   ],
+   [
+    "natt",
+    "ночь"
+   ],
+   [
+    "himmel",
+    "небо"
+   ],
+   [
+    "stjerne",
+    "звезда"
+   ],
+   [
+    "bil",
+    "машина"
+   ],
+   [
+    "å se på",
+    "смотреть"
+   ]
+  ],
+  "model": "Det er natt. To personer står ved en bil og ser på nordlyset. Himmelen er grønn og rosa.",
+  "credit": {
+   "author": "Moyan Brenn from Italy",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Northern_lights_(13687619244).jpg"
+  }
+ },
+ {
+  "id": "p46",
+  "topic": "Службы",
+  "title": "В читальном зале",
+  "level": "B1",
+  "about": "Огромный старинный читальный зал библиотеки с высоким сводчатым потолком, длинными деревянными столами, лампами и книжными полками; за столами сидят несколько читателей.",
+  "hints": [
+   [
+    "lesesal",
+    "читальный зал"
+   ],
+   [
+    "bibliotek",
+    "библиотека"
+   ],
+   [
+    "bord",
+    "стол"
+   ],
+   [
+    "hylle",
+    "полка"
+   ],
+   [
+    "tak",
+    "потолок"
+   ],
+   [
+    "å låne",
+    "брать (книгу)"
+   ]
+  ],
+  "model": "Dette er et stort bibliotek. Det er lange bord og mange bokhyller. Noen mennesker sitter og leser.",
+  "credit": {
+   "author": "Guywelch2000",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Suzzallo_Reading_Room_University_of_Washington_restoration_Seattle_Washington_2026.jpg"
+  }
+ },
+ {
+  "id": "p47",
+  "topic": "Хобби",
+  "title": "Фотограф",
+  "level": "A2",
+  "about": "Мужчина с бородой в тёмной куртке смотрит в объектив большой камеры Canon и фотографирует на улице.",
+  "hints": [
+   [
+    "kamera",
+    "фотоаппарат"
+   ],
+   [
+    "å ta bilde",
+    "фотографировать"
+   ],
+   [
+    "fotograf",
+    "фотограф"
+   ],
+   [
+    "jakke",
+    "куртка"
+   ],
+   [
+    "linse",
+    "объектив"
+   ],
+   [
+    "hobby",
+    "хобби"
+   ]
+  ],
+  "model": "En mann tar bilde med et stort kamera. Han har en mørk jakke. Fotografering er hobbyen hans.",
+  "credit": {
+   "author": "Clem Onojeghuo clemono2",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Photographer_taking_a_picture_(Unsplash).jpg"
+  }
+ },
+ {
+  "id": "p48",
+  "topic": "Хобби",
+  "title": "Наблюдение за птицами",
+  "level": "B1",
+  "about": "Мужчина в камуфляжной футболке с красным рюкзаком смотрит вверх в густом зелёном лесу и держит в руках фотоаппарат с длинным объективом.",
+  "hints": [
+   [
+    "fugl",
+    "птица"
+   ],
+   [
+    "skog",
+    "лес"
+   ],
+   [
+    "kikkert",
+    "бинокль"
+   ],
+   [
+    "å observere",
+    "наблюдать"
+   ],
+   [
+    "sekk",
+    "рюкзак"
+   ],
+   [
+    "å lete",
+    "искать"
+   ]
+  ],
+  "model": "En mann er i en tett skog. Han ser opp og har et stort kamera. Kanskje han leter etter en fugl.",
+  "credit": {
+   "author": "Anish Sheela",
+   "lic": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Photographer_taking_picture_of_a_bird.jpg"
+  }
+ },
+ {
+  "id": "p49",
+  "topic": "Природа",
+  "title": "Привал у озера",
+  "level": "A2",
+  "about": "Человек сидит на скалистом уступке среди елей над большим голубым озером, вдали горы.",
+  "hints": [
+   [
+    "innsjø",
+    "озеро"
+   ],
+   [
+    "fjell",
+    "горы"
+   ],
+   [
+    "stein",
+    "камень"
+   ],
+   [
+    "gran",
+    "ель"
+   ],
+   [
+    "å hvile",
+    "отдыхать"
+   ],
+   [
+    "utsikt",
+    "вид"
+   ]
+  ],
+  "model": "En person sitter på en stein over en innsjø. Det er fjell og skog. Utsikten er vakker.",
+  "credit": {
+   "author": "NPS Photo",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Photographer_taking_picture_of_views_(5a6f9d48-6a07-455c-9d74-83dc5e6bff88).JPG"
+  }
+ },
+ {
+  "id": "p50",
+  "topic": "Праздник",
+  "title": "Пикник",
+  "level": "A2",
+  "about": "Люди сидят на разноцветном покрывале на траве под навесом: пожилой мужчина разговаривает с девочкой, рядом двое других взрослых.",
+  "hints": [
+   [
+    "piknik",
+    "пикник"
+   ],
+   [
+    "teppe",
+    "покрывало"
+   ],
+   [
+    "gress",
+    "трава"
+   ],
+   [
+    "å snakke",
+    "разговаривать"
+   ],
+   [
+    "sammen",
+    "вместе"
+   ],
+   [
+    "jente",
+    "девочка"
+   ]
+  ],
+  "model": "Noen personer har piknik. De sitter på et teppe i gresset. Mannen snakker med jenta.",
+  "credit": {
+   "author": "U.S. Department of Agriculture  Lance Cheung/Multimedia PhotoJournalist",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:20180817-OSEC-LSC-0553_(43406075254).jpg"
+  }
+ },
+ {
+  "id": "p51",
+  "topic": "Зима",
+  "title": "Каток под открытым небом",
+  "level": "B1",
+  "about": "Большой открытый каток в снегу, на нём много маленьких фигурок катающихся; на заднем плане здания и голые деревья, небо голубое.",
+  "hints": [
+   [
+    "skøytebane",
+    "каток"
+   ],
+   [
+    "skøyter",
+    "коньки"
+   ],
+   [
+    "is",
+    "лёд"
+   ],
+   [
+    "snø",
+    "снег"
+   ],
+   [
+    "å gå på skøyter",
+    "кататься на коньках"
+   ],
+   [
+    "bygning",
+    "здание"
+   ]
+  ],
+  "model": "Det er en stor skøytebane ute. Det er snø, og mange går på skøyter. Himmelen er blå.",
+  "credit": {
+   "author": "François Rejeté from Paris, moving to Japan, France",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Ice_skating_rink.jpg"
+  }
+ },
+ {
+  "id": "p52",
+  "topic": "Спорт",
+  "title": "Батут-горка",
+  "level": "A1",
+  "about": "Мальчик в тёмной одежде прыгает на красно-синем надувном батуте на улице.",
+  "hints": [
+   [
+    "å hoppe",
+    "прыгать"
+   ],
+   [
+    "gutt",
+    "мальчик"
+   ],
+   [
+    "lek",
+    "игра"
+   ],
+   [
+    "rød",
+    "красный"
+   ],
+   [
+    "blå",
+    "синий"
+   ],
+   [
+    "glad",
+    "радостный"
+   ]
+  ],
+  "model": "En gutt hopper på en stor hoppeslott. Den er rød og blå. Gutten leker.",
+  "credit": {
+   "author": "Cpl. Justin M. Martinez",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Fun,_Family_and_Friends;_22nd_Marine_Expeditionary_Unit_Hosts_Family_Day_DVIDS165786.jpg"
+  }
+ },
+ {
+  "id": "p53",
+  "topic": "Кухня",
+  "title": "Две женщины на кухне",
+  "level": "A2",
+  "about": "Две женщины стоят спиной к зрителю у плиты на жёлтой кухне и готовят еду; на столе букет красных цветов.",
+  "hints": [
+   [
+    "kjøkken",
+    "кухня"
+   ],
+   [
+    "komfyr",
+    "плита"
+   ],
+   [
+    "å lage mat",
+    "готовить"
+   ],
+   [
+    "blomst",
+    "цветок"
+   ],
+   [
+    "gryte",
+    "кастрюля"
+   ],
+   [
+    "sammen",
+    "вместе"
+   ]
+  ],
+  "model": "To kvinner står på kjøkkenet og lager mat. De står ved komfyren. Det er blomster på kjøkkenet.",
+  "credit": {
+   "author": "Bart Everson",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Cooking_on_Xmas_Eve_2006_New_Orleans.jpg"
+  }
+ },
+ {
+  "id": "p54",
+  "topic": "Семья",
+  "title": "Дедушка и внук",
+  "level": "A2",
+  "about": "Пожилой мужчина в кепке и маленький мальчик в красной шапке и синей куртке сидят у воды, дедушка держит пойманную рыбу.",
+  "hints": [
+   [
+    "bestefar",
+    "дедушка"
+   ],
+   [
+    "barnebarn",
+    "внук"
+   ],
+   [
+    "fisk",
+    "рыба"
+   ],
+   [
+    "å fiske",
+    "ловить рыбу"
+   ],
+   [
+    "lue",
+    "шапка"
+   ],
+   [
+    "vann",
+    "вода"
+   ]
+  ],
+  "model": "En bestefar og barnebarnet hans har fisket. Bestefaren holder en fisk. Gutten har rød lue.",
+  "credit": {
+   "author": "Department of the Interior. U.S. Fish and Wildlife Service. National Conservatio",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Grandson_and_grandfather_catch_a_rainbow_trout_-_DPLA_-_bfeb17c51d55f7b7cae6a9d1221eab95.jpg"
+  }
+ },
+ {
+  "id": "p55",
+  "topic": "Спорт",
+  "title": "Скейтеры",
+  "level": "A2",
+  "about": "Двое молодых людей в прыжке на скейтбордах на улице, чёрно-белое фото, рядом дома и машина.",
+  "hints": [
+   [
+    "skateboard",
+    "скейтборд"
+   ],
+   [
+    "å hoppe",
+    "прыгать"
+   ],
+   [
+    "ung",
+    "молодой"
+   ],
+   [
+    "gate",
+    "улица"
+   ],
+   [
+    "triks",
+    "трюк"
+   ],
+   [
+    "å øve",
+    "тренироваться"
+   ]
+  ],
+  "model": "To unge gutter hopper med skateboard. De øver på triks på gaten.",
+  "credit": {
+   "author": "Mark Donoher",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Grand_Isle_Skateboarders.jpg"
+  }
+ },
+ {
+  "id": "p56",
+  "topic": "Спорт",
+  "title": "Трюк на скейте",
+  "level": "A2",
+  "about": "На площади с плиткой мальчик подбрасывает скейтборд, вдали другие скейтеры и прохожие.",
+  "hints": [
+   [
+    "skateboard",
+    "скейтборд"
+   ],
+   [
+    "plass",
+    "площадь"
+   ],
+   [
+    "å hoppe",
+    "прыгать"
+   ],
+   [
+    "folk",
+    "люди"
+   ],
+   [
+    "å se på",
+    "смотреть"
+   ],
+   [
+    "triks",
+    "трюк"
+   ]
+  ],
+  "model": "En gutt gjør et triks med skateboard på en plass. Andre mennesker står og ser på.",
+  "credit": {
+   "author": "高晶 at Chinese Wikipedia",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Huaban.jpg"
+  }
+ },
+ {
+  "id": "p57",
+  "topic": "Город",
+  "title": "Пара на скамейке",
+  "level": "A2",
+  "about": "Парень и девушка сидят рядом на скамейке перед каменной стеной и разговаривают, под скамейкой лежит скейтборд.",
+  "hints": [
+   [
+    "benk",
+    "скамейка"
+   ],
+   [
+    "par",
+    "пара"
+   ],
+   [
+    "vegg",
+    "стена"
+   ],
+   [
+    "å snakke",
+    "разговаривать"
+   ],
+   [
+    "å sitte",
+    "сидеть"
+   ],
+   [
+    "ved siden av",
+    "рядом"
+   ]
+  ],
+  "model": "En gutt og en jente sitter på en benk. De snakker sammen. Det er en stor steinmur bak dem.",
+  "credit": {
+   "author": "Joris Louwes from Victoria, Canada",
+   "lic": "CC BY 2.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Teen_couple.jpg"
   }
  }
 ];

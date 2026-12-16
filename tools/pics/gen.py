@@ -1,6 +1,6 @@
 import json
-C1 = json.load(open('tools/pics/cand.json', encoding='utf8')); C2 = json.load(open('tools/pics/cand2.json', encoding='utf8'))
-sel = [(n, C1[i]) for n, i in json.load(open('tools/pics/sel.json'))] + [(n, C2[i]) for n, i in json.load(open('tools/pics/sel2.json'))]
+C1 = json.load(open('tools/pics/cand.json', encoding='utf8')); C2 = json.load(open('tools/pics/cand2.json', encoding='utf8')); C3 = json.load(open('tools/pics/cand3.json', encoding='utf8'))
+sel = [(n, C1[i]) for n, i in json.load(open('tools/pics/sel.json'))] + [(n, C2[i]) for n, i in json.load(open('tools/pics/sel2.json'))] + [(n, C3[i]) for n, i in json.load(open('tools/pics/sel3.json'))]
 # n: (тема, заголовок, уровень, что на картинке (для ИИ), слова-подсказки, пример)
 D = {
 1:('Семья','Семейный обед','A1','Пятеро людей (двое взрослых и дети) сидят за накрытым столом и обедают, на столе много еды.','familie=семья|bord=стол|mat=еда|middag=обед|å spise=есть|å sitte=сидеть','Familien spiser middag. De sitter ved et bord. Det er mye mat på bordet.'),
@@ -47,12 +47,25 @@ D = {
 42:('Технологии','Работа в кафе','A2','Светловолосая женщина в очках сидит в кафе перед ноутбуком и что-то говорит; на столе стоят стакан и фрукты.','bærbar pc=ноутбук|kafé=кафе|å snakke=говорить|frukt=фрукты|glass=стакан|å jobbe=работать','En kvinne sitter på en kafé med en bærbar pc. Hun snakker. Det er frukt og et glass på bordet.'),
 43:('Семья','Мама, дети и телефон','B1','Беременная мама держит телефон, а девочка и маленький мальчик смотрят на экран вместе с ней.','gravid=беременная|mobiltelefon=мобильный телефон|skjerm=экран|å se på=смотреть|barn=ребёнок|å sitte=сидеть','En gravid mor sitter med to barn. De ser sammen på en mobiltelefon.'),
 44:('Технологии','Кофе и ноутбук','A2','Женщина сидит за столом в кафе, держит чашку и телефон, рядом открыт ноутбук и стоит тарелка.','kopp=чашка|mobil=телефон|bærbar pc=ноутбук|bord=стол|å drikke=пить|pause=перерыв','En kvinne sitter ved et bord på en kafé. Hun drikker kaffe og ser på mobilen. Hun har en bærbar pc på bordet.'),
+45:('Природа','Северное сияние','A2','Ночью двое людей стоят рядом с машиной и смотрят на зелёное и розовое северное сияние в тёмном небе со звёздами.','nordlys=северное сияние|natt=ночь|himmel=небо|stjerne=звезда|bil=машина|å se på=смотреть','Det er natt. To personer står ved en bil og ser på nordlyset. Himmelen er grønn og rosa.'),
+46:('Службы','В читальном зале','B1','Огромный старинный читальный зал библиотеки с высоким сводчатым потолком, длинными деревянными столами, лампами и книжными полками; за столами сидят несколько читателей.','lesesal=читальный зал|bibliotek=библиотека|bord=стол|hylle=полка|tak=потолок|å låne=брать (книгу)','Dette er et stort bibliotek. Det er lange bord og mange bokhyller. Noen mennesker sitter og leser.'),
+47:('Хобби','Фотограф','A2','Мужчина с бородой в тёмной куртке смотрит в объектив большой камеры Canon и фотографирует на улице.','kamera=фотоаппарат|å ta bilde=фотографировать|fotograf=фотограф|jakke=куртка|linse=объектив|hobby=хобби','En mann tar bilde med et stort kamera. Han har en mørk jakke. Fotografering er hobbyen hans.'),
+48:('Хобби','Наблюдение за птицами','B1','Мужчина в камуфляжной футболке с красным рюкзаком смотрит вверх в густом зелёном лесу и держит в руках фотоаппарат с длинным объективом.','fugl=птица|skog=лес|kikkert=бинокль|å observere=наблюдать|sekk=рюкзак|å lete=искать','En mann er i en tett skog. Han ser opp og har et stort kamera. Kanskje han leter etter en fugl.'),
+49:('Природа','Привал у озера','A2','Человек сидит на скалистом уступке среди елей над большим голубым озером, вдали горы.','innsjø=озеро|fjell=горы|stein=камень|gran=ель|å hvile=отдыхать|utsikt=вид','En person sitter på en stein over en innsjø. Det er fjell og skog. Utsikten er vakker.'),
+50:('Праздник','Пикник','A2','Люди сидят на разноцветном покрывале на траве под навесом: пожилой мужчина разговаривает с девочкой, рядом двое других взрослых.','piknik=пикник|teppe=покрывало|gress=трава|å snakke=разговаривать|sammen=вместе|jente=девочка','Noen personer har piknik. De sitter på et teppe i gresset. Mannen snakker med jenta.'),
+51:('Зима','Каток под открытым небом','B1','Большой открытый каток в снегу, на нём много маленьких фигурок катающихся; на заднем плане здания и голые деревья, небо голубое.','skøytebane=каток|skøyter=коньки|is=лёд|snø=снег|å gå på skøyter=кататься на коньках|bygning=здание','Det er en stor skøytebane ute. Det er snø, og mange går på skøyter. Himmelen er blå.'),
+52:('Спорт','Батут-горка','A1','Мальчик в тёмной одежде прыгает на красно-синем надувном батуте на улице.','å hoppe=прыгать|gutt=мальчик|lek=игра|rød=красный|blå=синий|glad=радостный','En gutt hopper på en stor hoppeslott. Den er rød og blå. Gutten leker.'),
+53:('Кухня','Две женщины на кухне','A2','Две женщины стоят спиной к зрителю у плиты на жёлтой кухне и готовят еду; на столе букет красных цветов.','kjøkken=кухня|komfyr=плита|å lage mat=готовить|blomst=цветок|gryte=кастрюля|sammen=вместе','To kvinner står på kjøkkenet og lager mat. De står ved komfyren. Det er blomster på kjøkkenet.'),
+54:('Семья','Дедушка и внук','A2','Пожилой мужчина в кепке и маленький мальчик в красной шапке и синей куртке сидят у воды, дедушка держит пойманную рыбу.','bestefar=дедушка|barnebarn=внук|fisk=рыба|å fiske=ловить рыбу|lue=шапка|vann=вода','En bestefar og barnebarnet hans har fisket. Bestefaren holder en fisk. Gutten har rød lue.'),
+55:('Спорт','Скейтеры','A2','Двое молодых людей в прыжке на скейтбордах на улице, чёрно-белое фото, рядом дома и машина.','skateboard=скейтборд|å hoppe=прыгать|ung=молодой|gate=улица|triks=трюк|å øve=тренироваться','To unge gutter hopper med skateboard. De øver på triks på gaten.'),
+56:('Спорт','Трюк на скейте','A2','На площади с плиткой мальчик подбрасывает скейтборд, вдали другие скейтеры и прохожие.','skateboard=скейтборд|plass=площадь|å hoppe=прыгать|folk=люди|å se på=смотреть|triks=трюк','En gutt gjør et triks med skateboard på en plass. Andre mennesker står og ser på.'),
+57:('Город','Пара на скамейке','A2','Парень и девушка сидят рядом на скамейке перед каменной стеной и разговаривают, под скамейкой лежит скейтборд.','benk=скамейка|par=пара|vegg=стена|å snakke=разговаривать|å sitte=сидеть|ved siden av=рядом','En gutt og en jente sitter på en benk. De snakker sammen. Det er en stor steinmur bak dem.'),
 }
 LIC = lambda l: l.replace('Public domain', 'общественное достояние')
 out = []
 for n, c in sel:
     t, ti, lv, about, hints, model = D[n]
-    a = c['author'].replace('\n', ' ').replace('No machine-readable author provided. ', '').strip()
+    a = c['author'].replace('Alsafrata assumed (based on copyright claim', 'Alsafrat').replace('\n', ' ').replace('No machine-readable author provided. ', '').strip()
     out.append(dict(id=f'p{n:02d}', topic=t, title=ti, level=lv, about=about,
         hints=[h.split('=') for h in hints.split('|')], model=model,
         credit=dict(author=a, lic=c['lic'], url=c['page'])))
