@@ -12,18 +12,18 @@ type Stress = { id: string; t: string; ex: string[]; w: { yes?: string[]; no?: s
 const SOUNDS = ph.sounds as unknown as Sound[];
 const STRESS = ph.stressRules as unknown as Stress[];
 
-const lenSet = (n = 10): Ex[] =>
+export const lenSet = (n = 10): Ex[] =>
   pickN(ph.lenItems as [string, string, number][], n).map(([w, ru, long]) => ({
     kind: 'listen-choice', tag: 'pron', prompt: 'Послушай: гласная долгая или краткая?', audio: w, a: long ? 'долгая' : 'краткая',
     opts: ['долгая', 'краткая'], exp: `${w} (${ru}) — ${long ? 'после гласной одна согласная, она долгая' : 'после гласной две согласные, она краткая'}`,
   }));
 
-const readSet = (n = 10): Ex[] =>
+export const readSet = (n = 10): Ex[] =>
   pickN(ph.readItems as [string, string, string, string, string][], n).map(([w, ru, right, wrong, exp]) => ({
     kind: 'choice', tag: 'pron', prompt: 'Как читается слово?', q: w, sub: ru, audio: w, a: right, opts: shuffle([right, ...wrong.split('|')]), exp,
   }));
 
-const stressSet = (n = 8): Ex[] =>
+export const stressSet = (n = 8): Ex[] =>
   pickN(ph.stressItems as [string, string, string, number, string][], n).map(([w, ru, syl, idx]) => {
     const parts = syl.split('-');
     const opts = parts.map((p, i) => `${i + 1}-й слог: ${p}`);
@@ -60,11 +60,11 @@ export function PronScreen({ onBack, onRun }: { onBack: () => void; onRun: (titl
   );
 }
 
-function Sounds({ onBack }: { onBack: () => void }) {
+export function Sounds({ onBack, back = '← Произношение' }: { onBack: () => void; back?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   return (
     <>
-      <button className="btn ghost" onClick={onBack}>← Произношение</button>
+      <button className="btn ghost" onClick={onBack}>{back}</button>
       <h1>Звуки и буквы</h1>
       {SOUNDS.map((s, i) => {
         const head = s.grp !== SOUNDS[i - 1]?.grp ? <h2 className="grp">{s.grp}</h2> : null;
@@ -95,10 +95,10 @@ function Sounds({ onBack }: { onBack: () => void }) {
   );
 }
 
-function StressView({ onBack, onRun }: { onBack: () => void; onRun: (title: string, make: () => Ex[]) => void }) {
+export function StressView({ onBack, onRun, back = '← Произношение' }: { onBack: () => void; onRun: (title: string, make: () => Ex[]) => void; back?: string }) {
   return (
     <>
-      <button className="btn ghost" onClick={onBack}>← Произношение</button>
+      <button className="btn ghost" onClick={onBack}>{back}</button>
       <h1>Ударение</h1>
       <p className="sub">Знак ˈ стоит перед ударным слогом: ˈskole.</p>
       {STRESS.map(r => (
@@ -115,7 +115,7 @@ function StressView({ onBack, onRun }: { onBack: () => void; onRun: (title: stri
   );
 }
 
-function Record({ onBack }: { onBack: () => void }) {
+export function Record({ onBack, back = '← Произношение' }: { onBack: () => void; back?: string }) {
   const words = useAsync(loadWords);
   const [w, setW] = useState<Word | null>(null);
   const [state, setState] = useState<'idle' | 'rec' | 'done'>('idle');
@@ -158,7 +158,7 @@ function Record({ onBack }: { onBack: () => void }) {
   if (!w) return <p className="dim">Готовлю слово…</p>;
   return (
     <>
-      <button className="btn ghost" onClick={onBack}>← Произношение</button>
+      <button className="btn ghost" onClick={onBack}>{back}</button>
       <h1>Запиши свой голос</h1>
       <div className="card center">
         <div className="bigword">{w.no}</div>

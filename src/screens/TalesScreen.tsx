@@ -45,7 +45,7 @@ export function TalesScreen({ onBack }: { onBack: () => void }) {
   );
 }
 
-function TaleView({ tale, onBack }: { tale: Tale; onBack: () => void }) {
+export function TaleView({ tale, onBack, onDone }: { tale: Tale; onBack: () => void; onDone?: () => void }) {
   const [i, setI] = useState(0);
   const [pick, setPick] = useState<string | null>(null);
   const [tr, setTr] = useState(false);
@@ -55,13 +55,13 @@ function TaleView({ tale, onBack }: { tale: Tale; onBack: () => void }) {
   const s = tale.scenes[i];
   const last = i === tale.scenes.length - 1;
   const go = (n: number) => { setI(n); setPick(null); setTr(false); };
-  const finish = () => { markDone(`tale-${tale.id}`); addXp(10); onBack(); };
+  const finish = () => { markDone(`tale-${tale.id}`); addXp(10); (onDone ?? onBack)(); };
 
   const parts = s.no.split(/(\s+)/);
   const sel = pick ? clean(pick) : null;
   return (
     <div className="tale">
-      <button className="btn ghost" onClick={onBack}>← К сказкам</button>
+      <button className="btn ghost" onClick={onBack}>{onDone ? '← К пути' : '← К сказкам'}</button>
       <h1>{tale.title}</h1>
       <div className="dots">{tale.scenes.map((_, k) => <i key={k} className={k === i ? 'on' : k < i ? 'seen' : ''} />)}</div>
       <div className="scene-pic" style={{ background: s.bg }} aria-hidden="true">{s.pic}</div>

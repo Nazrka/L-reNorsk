@@ -139,7 +139,7 @@ export function PictureTask({ count = 3, tenses, onFinish, onExit }: { count?: n
 // ---------- Расскажи о себе ----------
 const draftKey = (id: string) => `laere-norsk-talk-${id}`;
 
-export function TalkTask({ topic, onDone, onExit }: { topic: TalkTopic; onDone: (ok: boolean) => void; onExit: () => void }) {
+export function TalkTask({ topic, onDone, onExit, back = '← Назад' }: { topic: TalkTopic; onDone: (ok: boolean) => void; onExit: () => void; back?: string }) {
   const [text, setText] = useState(() => localStorage.getItem(draftKey(topic.id)) ?? '');
   const [res, setRes] = useState<TalkResult | null>(null);
   const [busy, setBusy] = useState(false);
@@ -157,7 +157,7 @@ export function TalkTask({ topic, onDone, onExit }: { topic: TalkTopic; onDone: 
 
   return (
     <>
-      <button className="btn ghost" onClick={onExit}>← Назад</button>
+      <button className="btn ghost" onClick={onExit}>{back}</button>
       <h1>{topic.emoji} {topic.title}</h1>
       <p className="sub"><span className="pill">{topic.lv}</span> {{ pres: 'Настоящее время', past: 'Прошедшее время', fut: 'Будущее (планы)', mix: 'Разные времена' }[topic.focus]} · напиши хотя бы {min} слов</p>
       <div className="card">

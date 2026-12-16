@@ -106,7 +106,7 @@ export function PracticeScreen() {
   );
 }
 
-function errorSet(): Ex[] {
+export function errorSet(): Ex[] {
   const out: Ex[] = [];
   for (let i = 0; out.length < 10 && i < 60; i++) {
     const e = findErrorEx(randomSentence({ neg: i % 3 === 0, modal: i % 5 === 4 ? 'vil' : '' }));
@@ -162,7 +162,7 @@ function Run({ title, make, onBack }: { title: string; make: () => Ex[] | Promis
 const TENSE_CH: [Tense, string][] = [['pres', 'сейчас'], ['past', 'вчера'], ['perf', 'уже'], ['fut', 'завтра']];
 const KIND_CH: [Kind, string][] = [['stmt', 'обычный'], ['inv', 'время в начале'], ['q', 'вопрос']];
 
-function Builder({ onBack }: { onBack: () => void }) {
+export function Builder({ onBack, back = '← Практика' }: { onBack: () => void; back?: string }) {
   const [si, setSi] = useState(0);
   const [vi, setVi] = useState(0);
   const [oi, setOi] = useState(0);
@@ -185,7 +185,7 @@ function Builder({ onBack }: { onBack: () => void }) {
 
   return (
     <>
-      <button className="btn ghost" onClick={onBack}>← Практика</button>
+      <button className="btn ghost" onClick={onBack}>{back}</button>
       <h1>Конструктор</h1>
       <p className="sub">Меняй части и смотри, как перестраивается предложение.</p>
       <div className="card builder-out">

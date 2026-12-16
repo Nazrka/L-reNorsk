@@ -29,7 +29,8 @@ export function StoriesScreen() {
   );
 }
 
-function StoryView({ s, onBack }: { s: Story; onBack: () => void }) {
+/** Одна история. В Пути: onDone — история засчитана (проверка понимания ≥60% или прочитал, если проверки нет). */
+export function StoryView({ s, onBack, onDone }: { s: Story; onBack: () => void; onDone?: () => void }) {
   const [tr, setTr] = useState(false);
   const [quiz, setQuiz] = useState<Ex[] | null>(null);
   const [res, setRes] = useState<{ ok: number; n: number } | null>(null);
@@ -42,6 +43,7 @@ function StoryView({ s, onBack }: { s: Story; onBack: () => void }) {
           const ok = first.filter(a => a.ok).length;
           addXp(ok);
           if (ok / first.length >= 0.6) markDone('story-' + s.id);
+          if (ok / first.length >= 0.6 && onDone) { onDone(); return; }
           setRes({ ok, n: first.length });
           setQuiz(null);
           window.scrollTo(0, 0);
@@ -49,7 +51,7 @@ function StoryView({ s, onBack }: { s: Story; onBack: () => void }) {
     );
   return (
     <>
-      <button className="btn ghost" onClick={onBack}>← К историям</button>
+      <button className="btn ghost" onClick={onBack}>{onDone ? '← К пути' : '← К историям'}</button>
       <h1>{s.title}</h1>
       <p className="sub"><span className="pill">{s.level}</span> {s.ru}</p>
       <div className="card">
@@ -64,6 +66,8 @@ function StoryView({ s, onBack }: { s: Story; onBack: () => void }) {
       {sentences(s.no).length >= 4 && sentences(s.no).length === sentences(s.tr).length && <button className="btn wide" onClick={() => { const q = storyQuiz(s); if (q.length) { setRes(null); setQuiz(q); window.scrollTo(0, 0); } }}>
         ✅ Проверить понимание{done ? ' (пройдено ✓)' : ''}
       </button>}
+      {onDone && !(sentences(s.no).length >= 4 && sentences(s.no).length === sentences(s.tr).length) && <button className="btn wide" onClick={() => { markDone('story-' + s.id); addXp(5); onDone(); }}>Прочитал ✓</button>}
+      {onDone && res && <p className="dim">Чтобы засчитать историю, нужно хотя бы 60% с первого раза. Перечитай и попробуй ещё раз.</p>}
       <button className="btn ghost wide" onClick={() => setTr(!tr)}>{tr ? 'Скрыть перевод' : 'Показать перевод'}</button>
       {tr && <div className="card dim">{s.tr}</div>}
       {s.vocab?.length > 0 && (

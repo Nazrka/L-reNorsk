@@ -4,10 +4,8 @@ import { Speak } from '../components/Speak';
 import { shuffle } from '../lib/exercises';
 import { addXp, markDone, useProgress, type Level } from '../lib/store';
 import { useAsync } from '../lib/useAsync';
-import { MORE_DIALOGS } from '../data/dialogs2';
+import { MORE_DIALOGS, type Dialog } from '../data/dialogs2';
 
-type Step = [string, string, [string, string], [string, string], [string, string]];
-type Dialog = { icon: string; title: string; lv: Level; steps: Step[] };
 const load = () => import('../data/dialogs.json').then(m => [...(m.default as unknown as Dialog[]), ...(MORE_DIALOGS as Dialog[])]);
 
 export function DialogsScreen({ onBack }: { onBack: () => void }) {
@@ -37,7 +35,7 @@ export function DialogsScreen({ onBack }: { onBack: () => void }) {
   );
 }
 
-function Play({ d, onBack }: { d: Dialog; onBack: () => void }) {
+export function Play({ d, onBack, onDone }: { d: Dialog; onBack: () => void; onDone?: () => void }) {
   const [i, setI] = useState(0);
   const [log, setLog] = useState<{ who: 'them' | 'me'; no: string; ru: string }[]>([]);
   const [bad, setBad] = useState<string | null>(null);
@@ -59,7 +57,7 @@ function Play({ d, onBack }: { d: Dialog; onBack: () => void }) {
 
   return (
     <>
-      <button className="btn ghost" onClick={onBack}>← Диалоги</button>
+      <button className="btn ghost" onClick={onBack}>{onDone ? '← К пути' : '← Диалоги'}</button>
       <h1>{d.icon} {d.title}</h1>
       <div className="chat">
         {log.map((m, k) => (
@@ -92,7 +90,8 @@ function Play({ d, onBack }: { d: Dialog; onBack: () => void }) {
         <div className="card center">
           <div className="big">🎉</div>
           <p>Диалог пройден. Ошибок: <b>{wrong}</b></p>
-          <button className="btn" onClick={() => { setI(0); setLog([]); setWrong(0); setBad(null); }}>Ещё раз</button>
+          {onDone && <button className="btn" onClick={onDone}>Дальше по пути →</button>}
+          <button className={onDone ? 'btn ghost' : 'btn'} onClick={() => { setI(0); setLog([]); setWrong(0); setBad(null); }}>Ещё раз</button>
         </div>
       )}
       <button className="btn ghost" onClick={() => setTr(!tr)}>{tr ? 'Скрыть перевод' : 'Показать перевод'}</button>

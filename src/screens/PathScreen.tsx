@@ -3,12 +3,26 @@ import { Session, type Answer } from '../components/Session';
 import { WordCard } from '../components/WordCard';
 import { PictureTask, TalkTask } from '../components/Tasks';
 import { TOPICS } from '../data/topics';
-import { LEVEL_INFO, LEVELS, loadGrammar, loadWords, type Grammar, type Word } from '../lib/content';
-import { fromPractice, pickN, reviewItems, wordLessonItems, type Ex } from '../lib/exercises';
-import { buildPath, type PathNode } from '../lib/path';
+import { TALES } from '../data/tales';
+import { PICS } from '../data/pics';
+import { LEVEL_INFO, LEVELS, genderOf, type Word } from '../lib/content';
+import { fromPractice, genderEx, pickN, reviewItems, tenseEx, wordLessonItems, type Ex, type Verb } from '../lib/exercises';
+import { buildPath, loadPathData, TASK_ICON, wordsBefore, type PathData, type PathNode } from '../lib/path';
 import { levelBlock, summarize, TAG_NAMES, PASS, type PlacementResult } from '../lib/placement';
 import { addXp, dueWords, getProgress, learn, markDone, update, useProgress, type Level, type Progress } from '../lib/store';
+import { orderSet, tenseSet } from '../lib/syntaxEx';
+import type { SceneTense } from '../lib/scenes';
+import { SECTIONS } from '../lib/school';
+import { useAsync } from '../lib/useAsync';
 import { RuleContent } from './GrammarScreen';
+import { Play } from './DialogsScreen';
+import { StoryView } from './StoriesScreen';
+import { TaleView } from './TalesScreen';
+import { PhotoTask } from './PhotoScreen';
+import { BasicsLesson, loadBasics } from './BasicsScreen';
+import { lenSet, readSet, Record, Sounds, StressView } from './PronScreen';
+import { Builder, errorSet } from './PracticeScreen';
+import { makeQuiz } from './MiniScreen';
 
 type Mode =
   | { m: 'map' }
@@ -17,10 +31,14 @@ type Mode =
   | { m: 'review'; words: Word[] }
   | { m: 'done'; title: string; ok: number; n: number; learned: number; passed: boolean; node?: PathNode };
 
-const nodeDone = (p: Progress, n: PathNode): boolean =>
-  !!p.done[n.id] || (!!p.placement && LEVELS.indexOf(n.lv) < LEVELS.indexOf(p.placement.start)) ||
-  // живое задание появилось позже: если следующий урок юнита уже пройден, не возвращаем назад
-  (n.kind === 'live' && (!!p.done[`${n.lv}-w${n.unit * 5 + 4}`] || !!p.done[`${n.lv}-u${n.unit + 1}`]));
+/** Шаги идут по порядку, поэтому всё до самого дальнего пройденного шага считаем пройденным.
+ *  Так старый прогресс не теряется, когда в Путь добавляются новые шаги. */
+const frontier = (p: Progress, nodes: PathNode[]) => {
+  let last = -1;
+  nodes.forEach((n, i) => { if (p.done[n.id]) last = i; });
+  return last;
+};
+const lowerLevel = (p: Progress, n: PathNode) => !!p.placement && LEVELS.indexOf(n.lv) < LEVELS.indexOf(p.placement.start);
 
 /** Ответы урока → интервальные повторения. «Выучил» только за ответ без вариантов. */
 const track = (a: Answer) => {
@@ -29,21 +47,24 @@ const track = (a: Answer) => {
   else if (a.ex.recall && a.first) learn(a.ex.word, true);
 };
 
+const fake = (ok: boolean): Answer => ({ ex: { kind: 'type', prompt: '', a: '' }, ok, first: true });
+
 export function PathScreen() {
   const p = useProgress();
-  const [data, setData] = useState<{ words: Word[]; g: Grammar } | null>(null);
+  const [data, setData] = useState<PathData | null>(null);
   const [mode, setMode] = useState<Mode>({ m: 'map' });
-  useEffect(() => {
-    Promise.all([loadWords(), loadGrammar()]).then(([words, g]) => setData({ words, g }));
-  }, []);
+  useEffect(() => { loadPathData().then(setData); }, []);
   const back = useCallback(() => {
     setMode({ m: 'map' });
     window.scrollTo(0, 0);
   }, []);
+  const path = useMemo(() => (data ? buildPath(data) : null), [data]);
 
-  if (!data) return <p className="dim">Загружаю путь…</p>;
-  const { units, nodes } = buildPath(data.words, data.g);
-  const byNo = new Map(data.words.map(w => [w.no, w]));
+  if (!data || !path) return <p className="dim">Загружаю путь…</p>;
+  const { units, nodes, extra } = path;
+  const byNo = new Map([...data.words, ...extra].map(w => [w.no, w]));
+  const last = frontier(p, nodes);
+  const isDone = (n: PathNode, i = nodes.indexOf(n)) => i <= last || lowerLevel(p, n);
 
   /** Урок засчитывается, если с первого раза верно не меньше 60%. Иначе — предложим пройти ещё раз. */
   const finish = (title: string, answers: Answer[], node?: PathNode) => {
@@ -51,32 +72,39 @@ export function PathScreen() {
     const ok = first.filter(a => a.ok).length;
     const passed = !first.length || ok / first.length >= 0.6;
     if (node && passed) markDone(node.id);
-    if (!first.length) return back();
+    if (!first.length) {
+      if (node?.kind === 'task') { addXp(5); return setMode({ m: 'done', title, ok: 0, n: 0, learned: 0, passed: true, node }); }
+      return back();
+    }
     addXp(ok + (ok === first.length ? 5 : 0));
     const learned = new Set(answers.filter(a => a.ok && a.ex.recall && a.ex.word).map(a => a.ex.word)).size;
     setMode({ m: 'done', title, ok, n: first.length, learned, passed, node });
   };
 
   if (mode.m === 'placement') return <Placement onDone={back} />;
-  if (mode.m === 'node') return <NodeView node={mode.node} data={data} onExit={back} onFinish={(a) => finish(mode.node.title, a, mode.node)} />;
+  if (mode.m === 'node') return <NodeView key={mode.node.id} node={mode.node} nodes={nodes} data={data} onExit={back} onFinish={(a) => finish(mode.node.title, a, mode.node)} />;
   if (mode.m === 'review')
     return <Loader load={() => reviewItems(mode.words)} render={items => <Session items={items} onAnswer={track} onExit={back} onFinish={a => finish('Повторение', a)} />} />;
-  if (mode.m === 'done')
+  if (mode.m === 'done') {
+    const i = mode.node ? nodes.indexOf(mode.node) : -1;
+    const next = mode.passed && i >= 0 ? nodes[i + 1] : undefined;
     return (
       <div className="endwrap">
-        <div className="big">{mode.ok === mode.n ? '🎉' : mode.ok / mode.n >= 0.7 ? '👍' : '💪'}</div>
+        <div className="big">{!mode.n || mode.ok === mode.n ? '🎉' : mode.ok / mode.n >= 0.7 ? '👍' : '💪'}</div>
         <h1>{mode.title}</h1>
-        <p>С первого раза верно: <b>{mode.ok} из {mode.n}</b></p>
+        {mode.n > 0 ? <p>С первого раза верно: <b>{mode.ok} из {mode.n}</b></p> : <p>Задание выполнено! ⭐ +5</p>}
         {mode.learned > 0 && <p className="dim">Слов написано без подсказок: {mode.learned}. Они вернутся в повторениях.</p>}
-        {mode.node && !mode.passed && <p>Чтобы урок засчитался, нужно хотя бы 60% с первого раза.{mode.node.kind !== 'live' && ' Ошибки уже в повторениях.'} Попробуй ещё раз!</p>}
+        {mode.node && !mode.passed && <p>Чтобы шаг засчитался, нужно хотя бы 60% с первого раза.{mode.node.kind !== 'task' && ' Ошибки уже в повторениях.'} Попробуй ещё раз!</p>}
         {mode.node && !mode.passed && <button className="btn wide" onClick={() => setMode({ m: 'node', node: mode.node! })}>Пройти ещё раз</button>}
-        <button className={`btn wide ${mode.node && !mode.passed ? 'ghost' : ''}`} onClick={back}>К пути</button>
+        {next && <button className="btn wide" onClick={() => { setMode({ m: 'node', node: next }); window.scrollTo(0, 0); }}>Дальше: {next.title} →</button>}
+        <button className={`btn wide ${(mode.node && !mode.passed) || next ? 'ghost' : ''}`} onClick={back}>К пути</button>
       </div>
     );
+  }
 
   if (!p.placement) return <Welcome onTest={() => setMode({ m: 'placement' })} />;
 
-  const curIdx = nodes.findIndex(n => !nodeDone(p, n));
+  const curIdx = nodes.findIndex((n, i) => !isDone(n, i));
   const cur = nodes[curIdx];
   const due = dueWords(p).map(no => byNo.get(no)).filter(Boolean) as Word[];
   const open = (n: PathNode) => {
@@ -100,14 +128,15 @@ export function PathScreen() {
       )}
       {cur ? (
         <div className="card hero">
-          <small className="dim">Следующий урок · {cur.lv}, юнит {cur.unit + 1}</small>
-          <b>{cur.title}</b>
+          <small className="dim">Следующий шаг · {cur.lv}, юнит {cur.unit + 1}</small>
+          <b>{icon(cur)} {cur.title}</b>
+          {cur.kind === 'prep' && <p className="dim">Сначала выучим слова, которые встретятся в задании.</p>}
           <button className="btn" onClick={() => open(cur)}>Продолжить →</button>
         </div>
       ) : (
         <div className="card hero"><b>Весь путь пройден! 🎉</b></div>
       )}
-      <Levels units={units} p={p} curId={cur?.id} onOpen={open} />
+      <Levels units={units} isDone={isDone} curId={cur?.id} onOpen={open} />
       <div className="card">
         <b>Тест уровня</b>
         <p className="dim">
@@ -129,9 +158,10 @@ export function PathScreen() {
 const plural = (n: number, one: string, few: string, many: string) =>
   n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? few : many;
 
-const ICON = { words: '📗', rule: '📘', review: '🔁', live: '🖼️' };
+const KIND_ICON = { words: '📗', prep: '📒', rule: '📘', review: '🔁', task: '' };
+const icon = (n: PathNode) => (n.kind === 'task' ? TASK_ICON[n.task!] : KIND_ICON[n.kind]);
 
-function Levels({ units, p, curId, onOpen }: { units: ReturnType<typeof buildPath>['units']; p: Progress; curId?: string; onOpen: (n: PathNode) => void }) {
+function Levels({ units, isDone, curId, onOpen }: { units: ReturnType<typeof buildPath>['units']; isDone: (n: PathNode) => boolean; curId?: string; onOpen: (n: PathNode) => void }) {
   const curLv = units.find(u => u.nodes.some(n => n.id === curId))?.lv ?? 'A1';
   const [lv, setLv] = useState<string>(curLv);
   const [all, setAll] = useState(false);
@@ -140,7 +170,7 @@ function Levels({ units, p, curId, onOpen }: { units: ReturnType<typeof buildPat
       {LEVELS.map(l => {
         const us = units.filter(u => u.lv === l);
         const ns = us.flatMap(u => u.nodes);
-        const dn = ns.filter(n => nodeDone(p, n)).length;
+        const dn = ns.filter(n => isDone(n)).length;
         const isOpen = lv === l;
         const curU = us.findIndex(u => u.nodes.some(n => n.id === curId));
         const shown = all || curU < 0 ? us : us.slice(Math.max(0, curU - 1), curU + 4);
@@ -158,10 +188,10 @@ function Levels({ units, p, curId, onOpen }: { units: ReturnType<typeof buildPat
                     <small className="dim">Юнит {u.n}: {u.title}</small>
                     <div className="stones">
                       {u.nodes.map(n => {
-                        const done = nodeDone(p, n), cur = n.id === curId;
+                        const done = isDone(n), cur = n.id === curId;
                         return (
-                          <button key={n.id} className={`stone ${done ? 'done' : ''} ${cur ? 'cur' : ''}`} disabled={!done && !cur} title={n.title} onClick={() => onOpen(n)}>
-                            {done ? '✓' : n.live === 'talk' ? '💬' : ICON[n.kind]}
+                          <button key={n.id} className={`stone ${done ? 'done' : ''} ${cur ? 'cur' : ''}`} disabled={!done && !cur} title={n.title} aria-label={n.title} onClick={() => onOpen(n)}>
+                            {done ? '✓' : icon(n)}
                           </button>
                         );
                       })}
@@ -174,7 +204,7 @@ function Levels({ units, p, curId, onOpen }: { units: ReturnType<typeof buildPat
           </section>
         );
       })}
-      <div className="legend dim">📗 новые слова · 📘 правило · 🖼️ опиши картинку · 💬 расскажи о себе · 🔁 повторение юнита · ✓ пройдено</div>
+      <div className="legend dim">📗 новые слова · 📒 слова к заданию · 📘 правило · 🗨️ диалог · 📖 история · 🧚 сказка · 📷 фото · 💬 расскажи о себе · 🖼️ картинка · 🏷️ артикли · 🔤 порядок слов · ⏳ времена · 🕵️ найди ошибку · 📝 школьная проверка · 🎯 мини-тест · 🔁 глаголы и повторение · 🔊⏱️👂🎵🎤 произношение · 🚀 азы · 🧩 конструктор · ✓ пройдено</div>
     </>
   );
 }
@@ -252,25 +282,19 @@ function Placement({ onDone }: { onDone: () => void }) {
   );
 }
 
-function NodeView({ node, data, onExit, onFinish }: { node: PathNode; data: { words: Word[]; g: Grammar }; onExit: () => void; onFinish: (a: Answer[]) => void }) {
+function NodeView({ node, nodes, data, onExit, onFinish }: { node: PathNode; nodes: PathNode[]; data: PathData; onExit: () => void; onFinish: (a: Answer[]) => void }) {
   const [started, setStarted] = useState(node.kind === 'review');
   const pool = useMemo(() => data.words.filter(w => w.level === node.lv), [data, node.lv]);
   const topic = node.topicId ? data.g.topics.find(t => t.id === node.topicId) : undefined;
 
   const load = useCallback(async (): Promise<Ex[]> => {
-    if (node.kind === 'words') return wordLessonItems(node.words!, pool);
+    if (node.kind === 'words' || node.kind === 'prep') return wordLessonItems(node.words!, pool);
     if (node.kind === 'review') return reviewItems(pickN(node.words!, 12));
     const extra = pool.slice(0, 40).map(w => w.no.replace(/^(en|ei|et|å) /, ''));
     return (topic?.pr ?? []).map(pr => fromPractice(pr, 'grammar', extra));
   }, [node, pool, topic]);
 
-  if (node.kind === 'live') {
-    const fake = (ok: boolean): Answer => ({ ex: { kind: 'type', prompt: '', a: '' }, ok, first: true });
-    if (node.live === 'pic')
-      return <PictureTask count={3} tenses={['pres', 'past', 'fut']} onExit={onExit} onFinish={r => onFinish(r.map(x => fake(x.ok)))} />;
-    const t = TOPICS.find(x => x.id === node.talkId)!;
-    return <TalkTask topic={t} onExit={onExit} onDone={() => { markDone(`talk-${t.id}`); onFinish([fake(true)]); }} />;
-  }
+  if (node.kind === 'task') return <TaskView node={node} nodes={nodes} data={data} onExit={onExit} onFinish={onFinish} />;
   if (!started) {
     if (node.kind === 'rule' && topic)
       return (
@@ -284,11 +308,15 @@ function NodeView({ node, data, onExit, onFinish }: { node: PathNode; data: { wo
           )}
         </>
       );
+    const prep = node.kind === 'prep';
     return (
       <>
         <button className="btn ghost" onClick={onExit}>← К пути</button>
-        <h1>Новые слова</h1>
-        <p className="sub">{node.lv} · {node.title.replace('Слова: ', '')}. Послушай каждое слово 🔊. Существительные учи сразу с артиклем.</p>
+        <h1>{prep ? 'Слова к заданию' : 'Новые слова'}</h1>
+        <p className="sub">
+          {prep ? <>Эти слова будут в задании «{node.title.replace('Слова к заданию: ', '')}». Выучи их сначала. </> : <>{node.lv} · {node.title.replace('Слова: ', '')}. </>}
+          Послушай каждое слово 🔊. Существительные учи сразу с артиклем.
+        </p>
         {node.words!.map(w => <WordCard key={w.no} w={w} />)}
         <p className="dim">Дальше: узнать слово → услышать → собрать предложение → написать без подсказок.</p>
         <button className="btn wide" onClick={() => { setStarted(true); window.scrollTo(0, 0); }}>Понятно, к заданиям →</button>
@@ -296,6 +324,88 @@ function NodeView({ node, data, onExit, onFinish }: { node: PathNode; data: { wo
     );
   }
   return <Loader load={load} render={items => <Session items={items} onAnswer={track} onExit={onExit} onFinish={onFinish} />} />;
+}
+
+/** Набор заданий для шагов-тренировок (артикли, времена, мини-тест, глаголы…) */
+function drill(node: PathNode, nodes: PathNode[], data: PathData): Ex[] {
+  const before = wordsBefore(nodes, node.id, node.lv);
+  const known = new Set(Object.keys(getProgress().srs));
+  const prefer = (ws: Word[], n: number) => {
+    const mine = ws.filter(w => known.has(w.no));
+    return mine.length >= n ? pickN(mine, n) : [...mine, ...pickN(ws.filter(w => !known.has(w.no)), n - mine.length)];
+  };
+  switch (node.task) {
+    case 'len': return lenSet(10);
+    case 'read': return readSet(10);
+    case 'order': return orderSet(10);
+    case 'tense': return tenseSet(node.ref!.startsWith('mix') ? 'mix' : (node.ref as 'pres' | 'past' | 'perf' | 'fut'), 10);
+    case 'error': return errorSet();
+    case 'school': return (SECTIONS.find(s => s.id === node.ref) ?? SECTIONS[0]).make();
+    case 'gender': {
+      const nouns = [...new Map(before.filter(w => genderOf(w.no)).map(w => [w.no, w])).values()];
+      return prefer(nouns, 12).map(w => genderEx(w));
+    }
+    case 'mini': {
+      const recent = wordsBefore(nodes, node.id, node.lv, 8);
+      const set = pickN(recent.length >= 8 ? recent : before.slice(-16), 8);
+      // неверные варианты — тоже из уже знакомых слов
+      const pool = before.length >= 24 ? before : data.words.filter(w => w.level === node.lv);
+      return makeQuiz(set, pool);
+    }
+    case 'verbs': {
+      const infs = new Map(data.verbs.map(v => [v[0], v as Verb]));
+      const vs = [...new Set(before.filter(w => w.no.startsWith('å ')).map(w => w.no.slice(2)))].filter(v => infs.has(v));
+      const pick = pickN(vs.length >= 4 ? vs.slice(-30) : [...vs, ...data.verbs.slice(0, 20).map(v => v[0])], 4);
+      const kinds = ['present', 'past', 'perfect', 'future'] as const;
+      return pick.flatMap((v, i) => [tenseEx(infs.get(v)!, kinds[i % 4]), tenseEx(infs.get(v)!, kinds[(i + 1) % 4])]);
+    }
+    default: return [];
+  }
+}
+
+function TaskView({ node, nodes, data, onExit, onFinish }: { node: PathNode; nodes: PathNode[]; data: PathData; onExit: () => void; onFinish: (a: Answer[]) => void }) {
+  const [run, setRun] = useState<(() => Ex[]) | null>(null);
+  const basics = useAsync(loadBasics);
+  const settings = () => window.dispatchEvent(new CustomEvent('goto-tab', { detail: 'settings' }));
+  const ok = () => onFinish([]);
+  const doneBtn = <button className="btn wide" onClick={ok}>Готово ✓</button>;
+  const back = '← К пути';
+  if (run) return <Loader load={async () => run()} render={items => <Session items={items} onAnswer={track} onExit={onExit} onFinish={onFinish} />} />;
+
+  switch (node.task) {
+    case 'basics': {
+      const l = basics?.find(x => x.id === node.ref);
+      return l ? <BasicsLesson open={l} onBack={onExit} onDone={ok} /> : <p className="dim">Загружаю…</p>;
+    }
+    case 'sounds': return <><Sounds onBack={onExit} back={back} />{doneBtn}</>;
+    case 'rec': return <><Record onBack={onExit} back={back} />{doneBtn}</>;
+    case 'builder': return <><Builder onBack={onExit} back={back} />{doneBtn}</>;
+    case 'stress': return <StressView onBack={onExit} back={back} onRun={(_, make) => setRun(() => make)} />;
+    case 'dialog': {
+      const d = data.dialogs.find(x => x.title === node.ref);
+      return d ? <Play d={d} onBack={onExit} onDone={ok} /> : null;
+    }
+    case 'story': {
+      const s = data.stories.find(x => x.id === node.ref);
+      return s ? <StoryView s={s} onBack={onExit} onDone={ok} /> : null;
+    }
+    case 'tale': {
+      const t = TALES.find(x => x.id === node.ref);
+      return t ? <TaleView tale={t} onBack={onExit} onDone={ok} /> : null;
+    }
+    case 'photo': {
+      const pic = PICS.find(x => x.id === node.ref);
+      return pic ? <PhotoTask pic={pic} onBack={onExit} onSettings={settings} onDone={ok} /> : null;
+    }
+    case 'talk': {
+      const t = TOPICS.find(x => x.id === node.ref)!;
+      return <TalkTask topic={t} back="← К пути" onExit={onExit} onDone={() => { markDone(`talk-${t.id}`); ok(); }} />;
+    }
+    case 'pic':
+      return <PictureTask count={3} tenses={(node.ref?.split('-')[1] ?? 'pres.past.fut').split('.') as SceneTense[]} onExit={onExit} onFinish={r => onFinish(r.map(x => fake(x.ok)))} />;
+    default:
+      return <Loader load={async () => drill(node, nodes, data)} render={items => <Session items={items} header={node.title} onAnswer={track} onExit={onExit} onFinish={onFinish} />} />;
+  }
 }
 
 function Loader({ load, render }: { load: () => Promise<Ex[]>; render: (items: Ex[]) => React.ReactNode }) {

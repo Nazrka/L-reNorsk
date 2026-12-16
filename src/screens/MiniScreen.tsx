@@ -9,7 +9,7 @@ import { useAsync } from '../lib/useAsync';
 const SKIP = new Set(['общее', 'слова', 'наречия', 'выражения', 'глаголы', 'прилагательные', 'союзы', 'абстрактное', 'числа']);
 const LV: Level[] = ['A1', 'A2', 'B1'];
 
-function makeQuiz(words: Word[], pool: Word[]): Ex[] {
+export function makeQuiz(words: Word[], pool: Word[]): Ex[] {
   const others = (w: Word) => pool.filter(x => x.no !== w.no && x.ru !== w.ru);
   return shuffle(words).map((w, i): Ex => {
     const kind = i % 4;
