@@ -1,8 +1,19 @@
-# Сборка APK в облаке GitHub. Запуск вручную: вкладка Actions → «Сборка APK» → Run workflow.
-# Готовый файл app-debug.apk скачивается внизу страницы запуска (Artifacts).
+# Сборка APK в облаке GitHub.
+# Запускается сама после каждой отправки в main (и вручную: Actions → «Сборка APK» → Run workflow).
+# Готовый APK кладётся в раздел Releases репозитория — его можно скачать на телефон без входа в GitHub.
 name: Сборка APK
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'tools/**']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
 
 jobs:
   apk:
@@ -25,7 +36,17 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../lare-norsk.apk
       - uses: actions/upload-artifact@v4
         with:
           name: lare-norsk-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: lare-norsk.apk
+      - name: Выложить в Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="apk-${{ github.run_number }}"
+          gh release create "$tag" lare-norsk.apk \
+            --title "Lære norsk — сборка ${{ github.run_number }}" \
+            --notes "APK для Android (коммит ${GITHUB_SHA::7}). Скачай lare-norsk.apk на телефон и открой; Android попросит разрешить установку из этого источника." \
+            --latest
